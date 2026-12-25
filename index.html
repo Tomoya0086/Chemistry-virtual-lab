@@ -2169,7 +2169,7 @@ footer {
   color: var(--acc);
 }
 </style>
-<link rel="stylesheet" href="assets/editorial-theme.css?v=7">
+<link rel="stylesheet" href="assets/editorial-theme.css?v=8">
 </head>
 <body>
 
@@ -4769,55 +4769,47 @@ function onSelectReaction(){
 function renderReactionMiniSvg(containerId, smiles){
   var el = document.getElementById(containerId);
   if(!el) return;
-  // 1. Try SmilesDrawer (publication-grade 2D SVG/Canvas directly from SMILES)
   if(window.SmilesDrawer && smiles){
     try {
-      var canvas = document.createElement('canvas');
-      canvas.width = 210;
-      canvas.height = 100;
-      canvas.style.maxWidth = '100%';
-      canvas.style.height = '96px';
-      el.innerHTML = '';
-      el.appendChild(canvas);
-      var drawer = new window.SmilesDrawer.Drawer({
-        width: 210,
-        height: 100,
-        padding: 10,
-        bondThickness: 1.5,
-        bondLength: 16,
-        fontSizeLarge: 11,
-        fontSizeSmall: 7,
-        compactDrawing: false,
-        themes: {
-          dark: {
-            C: '#d9edf5', O: '#fb7185', N: '#38bdf8', F: '#5eead4',
-            CL: '#34d399', BR: '#fbbf24', I: '#f472b6', P: '#fb923c',
-            S: '#fde047', B: '#94a3b8', SI: '#94a3b8', H: '#cbd5e1',
-            BACKGROUND: 'transparent'
-          }
+      var themeObj = {
+        dark: {
+          C: '#e2f1f8', O: '#fb7185', N: '#38bdf8', F: '#5eead4',
+          CL: '#34d399', BR: '#fbbf24', I: '#f472b6', P: '#fb923c',
+          S: '#fde047', B: '#94a3b8', SI: '#94a3b8', H: '#cbd5e1',
+          BACKGROUND: 'transparent'
         }
-      });
-      window.SmilesDrawer.parse(smiles, function(tree){
-        drawer.draw(tree, canvas, 'dark', false);
-      }, function(){
-        el.innerHTML = '<div style="font-family:var(--mono);color:var(--dim);font-size:12px">' + escapeHtml(smiles) + '</div>';
-      });
-      return;
-    } catch(e){}
-  }
-  // 2. Fallback: RDKit.js if present
-  if(window.RDKit && window.RDKit.get_mol){
-    try {
-      var mol = window.RDKit.get_mol(smiles);
-      if(mol){
-        var svg = mol.get_svg(160, 95);
-        mol.delete();
-        el.innerHTML = svg;
+      };
+      // SmilesDrawer v2 primary API: SmiDrawer drawing directly onto <svg>
+      if(typeof window.SmilesDrawer.SmiDrawer === 'function'){
+        var svgId = containerId + '_sdSvg';
+        el.innerHTML = '<svg id="' + svgId + '" width="210" height="98" viewBox="0 0 210 98" style="max-width:100%;height:96px;display:block;margin:0 auto"></svg>';
+        var smi = new window.SmilesDrawer.SmiDrawer({
+          width: 210, height: 98, padding: 14, bondThickness: 1.6,
+          fontSizeLarge: 11, fontSizeSmall: 7, compactDrawing: false,
+          themes: themeObj
+        });
+        smi.draw(smiles, '#' + svgId, 'dark');
         return;
       }
-    } catch(e){}
+      // SmilesDrawer v1/v2 fallback: Drawer targeting a canvas ID string
+      if(typeof window.SmilesDrawer.Drawer === 'function'){
+        var cvId = containerId + '_sdCv';
+        el.innerHTML = '<canvas id="' + cvId + '" width="210" height="98" style="max-width:100%;height:96px;display:block;margin:0 auto"></canvas>';
+        var drawer = new window.SmilesDrawer.Drawer({
+          width: 210, height: 98, padding: 14, bondThickness: 1.6,
+          fontSizeLarge: 11, fontSizeSmall: 7, themes: themeObj
+        });
+        window.SmilesDrawer.parse(smiles, function(tree){
+          drawer.draw(tree, cvId, 'dark', false);
+        }, function(){
+          el.innerHTML = '<div style="font-family:var(--mono);color:var(--dim);font-size:12px">' + escapeHtml(smiles) + '</div>';
+        });
+        return;
+      }
+    } catch(e){
+      console.warn('SmilesDrawer render fallback:', e);
+    }
   }
-  // 3. Safe text fallback
   el.innerHTML = '<div style="font-family:var(--mono);color:var(--dim);font-size:12px">' + escapeHtml(smiles) + '</div>';
 }
 

@@ -113,7 +113,7 @@ main section .wrap {
   padding: 0 52px 0 28px !important;
 }
 
-/* Never leave GSAP reveal items dimmed mid-scroll */
+/* Never leave GSAP reveal items dimmed or horizontally offset mid-scroll */
 section .card,
 section .bond-metric-card,
 section .prop-table tr,
@@ -122,6 +122,15 @@ section .gauge-card,
 section .ro5-criterion,
 section .tele-item,
 section .bento-card {
+  opacity: 1 !important;
+}
+#propTableBody tr,
+#compareTableBody tr {
+  transform: none !important;
+}
+.ed-hero-lower .btn:not(.primary),
+.ed-hero-lower .btn:not(.primary) span {
+  color: #eef7fa !important;
   opacity: 1 !important;
 }
 
