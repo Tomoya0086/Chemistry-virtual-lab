@@ -1,0 +1,659 @@
+/* ==========================================================================
+   AGRISENSE-INSPIRED EDITORIAL CHEMISTRY THEME (Porcelain Lab → Obsidian)
+   Layered cleanly over the original Cheminformatics Virtual Lab (all 8 chapters)
+   ========================================================================== */
+
+:root {
+  --ed-bg-light: #f3f7fa;
+  --ed-bg-dark: #050a10;
+  --ed-surface: rgba(8, 18, 29, 0.78);
+  --ed-surface-strong: rgba(7, 16, 26, 0.88);
+  --ed-border: rgba(148, 210, 232, 0.16);
+  --ed-border-strong: rgba(45, 212, 191, 0.30);
+  --ed-teal: #14b8a6;
+  --ed-mint: #2dd4bf;
+  --ed-cyan: #0ea5e9;
+  --ed-ink-light: #edf5fa;
+  --ed-ink-dark: #0c1924;
+  --ed-muted: #98b2c4;
+  --ed-serif: 'Playfair Display', Georgia, serif;
+  --ed-sans: 'Plus Jakarta Sans', 'Space Grotesk', system-ui, sans-serif;
+  --ed-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ed-radius: 26px;
+  --ed-radius-lg: 32px;
+
+  /* Harmonize existing tokens to chemistry teal/cyan palette */
+  --bg: #050a10;
+  --bg-deep: #050a10;
+  --panel: rgba(8, 18, 29, 0.78);
+  --panel-hover: rgba(13, 27, 42, 0.90);
+  --border: rgba(148, 210, 232, 0.16);
+  --border-glow: rgba(45, 212, 191, 0.42);
+  --acc: #0ea5e9;
+  --acc-glow: rgba(14, 165, 233, 0.30);
+  --acc2: #2dd4bf;
+  --acc2-glow: rgba(45, 212, 191, 0.28);
+  --acc3: #38bdf8;
+  --r: 18px;
+  --r-btn: 999px;
+  --font-main: 'Plus Jakarta Sans', 'Space Grotesk', system-ui, sans-serif;
+}
+
+[data-theme="light"] {
+  --bg: #f1f6f9;
+  --bg-deep: #e8f1f6;
+  --panel: rgba(255, 255, 255, 0.88);
+  --border: rgba(12, 25, 36, 0.11);
+  --acc: #0284c7;
+  --acc2: #0d9488;
+  --acc3: #0369a1;
+}
+
+/* Base typography & smooth obsidian canvas */
+html, body {
+  font-family: var(--ed-sans) !important;
+  background: var(--ed-bg-dark) !important;
+}
+[data-theme="light"] html,
+[data-theme="light"] body {
+  background: var(--ed-bg-light) !important;
+}
+
+/* Hide awkward floating cursor & overlapping bottom-left chapter pill */
+#putureCursor,
+.puture-cursor,
+#chapterHud,
+.puture-hud {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Clean Top Institutional Bar (slim, refined, non-intrusive) */
+.inst-bar {
+  background: rgba(243, 247, 250, 0.94) !important;
+  border-bottom: 1px solid rgba(12, 25, 36, 0.08) !important;
+  color: #364e60 !important;
+  font-size: 11px !important;
+  padding: 6px 16px !important;
+  position: relative;
+  z-index: 50;
+}
+.inst-bar strong { color: #0b1924 !important; }
+.inst-bar .status-badge {
+  background: rgba(14, 165, 233, 0.10) !important;
+  color: #0369a1 !important;
+  border: 1px solid rgba(14, 165, 233, 0.24) !important;
+  border-radius: 999px !important;
+  font-size: 10px !important;
+  padding: 2px 9px !important;
+}
+[data-theme="dark"] .inst-bar {
+  background: rgba(243, 247, 250, 0.96) !important;
+}
+
+/* ==========================================================================
+   FLOATING FROSTED PILL NAVBAR (AgriSense Signature Header)
+   ========================================================================== */
+header.floating-header {
+  position: fixed !important;
+  top: 40px !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 100 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 16px !important;
+  pointer-events: none;
+  transition: top 0.3s ease !important;
+}
+header.floating-header.scrolled {
+  top: 12px !important;
+}
+
+.nav-island-bar {
+  pointer-events: auto;
+  max-width: 1320px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  border-radius: 999px !important;
+  padding: 7px 12px 7px 16px !important;
+  background: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border: 1px solid rgba(12, 25, 36, 0.10) !important;
+  box-shadow: 0 12px 38px rgba(7, 21, 33, 0.12) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  overflow: visible !important;
+  color: #0c1924 !important;
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease !important;
+}
+
+header.floating-header.scrolled .nav-island-bar {
+  background: rgba(7, 16, 26, 0.82) !important;
+  border-color: rgba(148, 210, 232, 0.22) !important;
+  color: #edf5fa !important;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.38) !important;
+}
+
+.brand-icon-wrap {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #14b8a6, #0ea5e9) !important;
+  color: #fff !important;
+  border: 0 !important;
+  box-shadow: 0 4px 14px rgba(20, 184, 166, 0.35) !important;
+  flex-shrink: 0 !important;
+}
+.brand-text h1 {
+  font-family: var(--ed-serif) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  color: #0c1924 !important;
+  white-space: nowrap !important;
+}
+.brand-text span {
+  font-family: var(--ed-mono) !important;
+  font-size: 8.5px !important;
+  letter-spacing: 0.12em !important;
+  color: #0f6d82 !important;
+  white-space: nowrap !important;
+}
+header.floating-header.scrolled .brand-text h1 { color: #f1f7fb !important; }
+header.floating-header.scrolled .brand-text span { color: #5eead4 !important; }
+
+.nav-pill-track {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 2px !important;
+  gap: 2px !important;
+  flex-shrink: 1 !important;
+  min-width: 0 !important;
+}
+.nav-sliding-pill {
+  background: rgba(14, 165, 233, 0.14) !important;
+  border: 1px solid rgba(14, 165, 233, 0.28) !important;
+  border-radius: 999px !important;
+}
+.nav-link-item {
+  border-radius: 999px !important;
+  padding: 6px 9px !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: #2c4355 !important;
+  white-space: nowrap !important;
+}
+.nav-link-item .nav-num { display: none !important; }
+header.floating-header.scrolled .nav-link-item {
+  color: #cfe3f1 !important;
+}
+.nav-link-item.active,
+.nav-link-item:hover {
+  color: #0369a1 !important;
+}
+header.floating-header.scrolled .nav-link-item.active,
+header.floating-header.scrolled .nav-link-item:hover {
+  color: #5eead4 !important;
+}
+
+.nav-actions {
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+}
+.ctrl-btn {
+  border-radius: 999px !important;
+  padding: 6px 10px !important;
+  font-size: 10.5px !important;
+  font-family: var(--ed-mono) !important;
+  background: rgba(12, 25, 36, 0.06) !important;
+  border: 1px solid rgba(12, 25, 36, 0.12) !important;
+  color: #0c1924 !important;
+  white-space: nowrap !important;
+}
+header.floating-header.scrolled .ctrl-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(148, 210, 232, 0.22) !important;
+  color: #e6f2fa !important;
+}
+.nav-island-progress {
+  bottom: 0 !important;
+  left: 24px !important;
+  right: 24px !important;
+  border-radius: 999px !important;
+  overflow: hidden !important;
+}
+.nav-island-progress-bar {
+  background: linear-gradient(90deg, #14b8a6, #0ea5e9) !important;
+}
+
+/* Fix nav overflow at ~978px–1180px so AUDIO: ON never clips! */
+@media (max-width: 1180px) {
+  .brand-text span { display: none !important; }
+  .nav-link-item { padding: 5px 7px !important; font-size: 11px !important; }
+  #themeStatusText { display: none !important; }
+  .ctrl-btn { padding: 6px 8px !important; }
+}
+@media (max-width: 980px) {
+  .nav-pill-track { display: none !important; }
+  .menu-toggle { display: inline-flex !important; border-radius: 999px !important; }
+}
+
+/* ==========================================================================
+   RIGHT-SIDE DOT RAIL (AgriSense Editorial Progress Dots)
+   ========================================================================== */
+.puture-dots {
+  right: 16px !important;
+  gap: 10px !important;
+  background: rgba(7, 16, 26, 0.36) !important;
+  backdrop-filter: blur(10px) !important;
+  padding: 12px 7px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(148, 210, 232, 0.16) !important;
+}
+.puture-dots .p-dot {
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.45) !important;
+  transition: height 0.25s ease, background 0.25s ease !important;
+}
+.puture-dots .p-dot.active {
+  height: 22px !important;
+  background: #2dd4bf !important;
+  box-shadow: 0 0 12px rgba(45, 212, 191, 0.65) !important;
+}
+
+/* ==========================================================================
+   CHAPTER 01 — EDITORIAL PORCELAIN → OBSIDIAN HERO WITH CUSTOM FLASK ART
+   ========================================================================== */
+section#home.hero {
+  position: relative !important;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(45, 212, 191, 0.16), transparent 46%),
+    linear-gradient(180deg, #f3f7fa 0%, #eef5f8 78%, #050a10 100%) !important;
+  color: #0c1924 !important;
+  padding: 0 0 56px !important;
+  overflow: hidden !important;
+}
+section#home .hero-glow-mesh {
+  display: none !important;
+}
+
+/* Full-viewport editorial showcase stage */
+.ed-hero-stage {
+  position: relative;
+  width: 100%;
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 112px 28px 34px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(45, 212, 191, 0.14), transparent 45%),
+    linear-gradient(180deg, #f3f7fa 0%, #eef5f8 82%, #050a10 100%);
+}
+.ed-hero-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  pointer-events: none;
+  z-index: 0;
+}
+.ed-hero-scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 150px;
+  background: linear-gradient(180deg, transparent 0%, rgba(5, 10, 16, 0.88) 76%, #050a10 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+.ed-hero-title-wrap {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-top: -12px;
+}
+.ed-hero-wordmark {
+  margin: 0;
+  font-family: var(--ed-serif);
+  font-size: clamp(3.4rem, 10.5vw, 8.6rem);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: 0.08em;
+  color: #0b1824;
+  text-shadow: 0 2px 26px rgba(255, 255, 255, 0.92);
+}
+.ed-hero-kicker {
+  margin-top: 8px;
+  font-family: var(--ed-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #0f6d82;
+}
+.ed-hero-bottom {
+  position: relative;
+  z-index: 3;
+  width: min(1260px, 100%);
+  margin: auto auto 0;
+  display: grid;
+  grid-template-columns: minmax(250px, 410px) auto minmax(260px, 340px);
+  align-items: end;
+  gap: 20px;
+  padding-top: 210px;
+}
+.ed-hero-glass {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(12, 25, 36, 0.08);
+  border-radius: 26px;
+  padding: 20px 22px;
+  box-shadow: 0 18px 46px rgba(7, 20, 32, 0.14);
+  color: #0c1924;
+}
+.ed-hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--ed-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0f6d82;
+  margin-bottom: 8px;
+}
+.ed-hero-glass p {
+  margin: 0 !important;
+  font-size: 0.88rem !important;
+  line-height: 1.5 !important;
+  color: #24394a !important;
+}
+.ed-hero-scroll-btn {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(5, 11, 18, 0.72);
+  border: 1px solid rgba(148, 210, 232, 0.25);
+  color: #e8f5fa;
+  backdrop-filter: blur(12px);
+  font-family: var(--ed-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.ed-hero-live {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+}
+.ed-live-thumb {
+  width: 62px;
+  height: 62px;
+  border-radius: 16px;
+  flex-shrink: 0;
+  background: radial-gradient(circle at 30% 30%, #2dd4bf, #061826 75%);
+  border: 1px solid rgba(45, 212, 191, 0.40);
+  display: grid;
+  place-items: center;
+  color: #ccfbf1;
+}
+.ed-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+}
+.ed-live-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0b1924;
+  margin-bottom: 6px;
+}
+.ed-live-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #0b1824;
+  color: #f3f7fa;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+}
+.ed-live-cta:hover { background: #0f6d82; }
+
+/* Dark Obsidian Continuation below Hero Stage */
+.ed-hero-lower {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(180deg, #050a10 0%, #07121d 100%);
+  color: var(--ed-ink-light);
+  padding: 46px 0 16px;
+}
+.ed-hero-lower .hero-badge-row .badge {
+  border-radius: 999px !important;
+  background: rgba(20, 184, 166, 0.12) !important;
+  border: 1px solid rgba(45, 212, 191, 0.28) !important;
+  color: #99f6e4 !important;
+}
+.ed-hero-lower h1.ed-sub-h1 {
+  font-family: var(--ed-serif) !important;
+  font-size: clamp(2rem, 4vw, 3.1rem) !important;
+  line-height: 1.08 !important;
+  color: #f0f8fc !important;
+  margin: 14px 0 12px !important;
+}
+.ed-hero-lower p {
+  color: #9db7ca !important;
+}
+
+/* ==========================================================================
+   UNIVERSAL EDITORIAL GLASS CARDS, BUTTONS, TYPOGRAPHY (Chapters 02–08)
+   ========================================================================== */
+.sechead .kicker {
+  font-family: var(--ed-mono) !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.18em !important;
+  color: var(--ed-mint) !important;
+  text-transform: uppercase !important;
+}
+.sechead h2 {
+  font-family: var(--ed-serif) !important;
+  font-weight: 600 !important;
+  font-size: clamp(1.9rem, 3.5vw, 2.9rem) !important;
+  letter-spacing: -0.02em !important;
+}
+
+.card,
+.ro5-dashboard,
+.viewer-box,
+.mol-2d-canvas,
+.telemetry-strip,
+.bond-metric-card,
+#motdCard {
+  border-radius: var(--ed-radius) !important;
+  border: 1px solid var(--ed-border) !important;
+  background: var(--ed-surface) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.36) !important;
+}
+
+.btn {
+  border-radius: 999px !important;
+  padding: 10px 18px !important;
+  font-family: var(--ed-sans) !important;
+  font-weight: 600 !important;
+  border: 1px solid var(--ed-border) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease !important;
+}
+.btn.primary {
+  background: linear-gradient(135deg, #0d9488, #0ea5e9) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 26px rgba(14, 165, 233, 0.28) !important;
+}
+.btn.primary:hover {
+  transform: translateY(-1px) !important;
+  filter: brightness(1.07) !important;
+}
+.btn.secondary {
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #e6f4fa !important;
+  border-color: rgba(148, 210, 232, 0.25) !important;
+}
+
+.preset-chip,
+.v-pill,
+.mode-tab-btn {
+  border-radius: 999px !important;
+}
+.mode-tab-btn.active,
+.v-pill.active {
+  background: linear-gradient(135deg, #0d9488, #0ea5e9) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  border-radius: 14px !important;
+  border: 1px solid rgba(148, 210, 232, 0.22) !important;
+}
+
+/* Fix 6-Card Bond Metric Strip (no awkward 5+1 clipping!) */
+#bondMetricGrid {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  overflow: visible !important;
+}
+#bondMetricGrid .bond-metric-card {
+  border-radius: 20px !important;
+  padding: 14px 14px !important;
+  min-width: 0 !important;
+}
+
+/* Fix Quiz Option Buttons into clean 2x2 Grid */
+#quizOptions {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin-top: 16px !important;
+}
+#quizOptions button,
+#quizOptions .quiz-opt {
+  width: 100% !important;
+  border-radius: 18px !important;
+  padding: 14px 16px !important;
+  margin: 0 !important;
+  text-align: left !important;
+  border: 1px solid var(--ed-border) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  white-space: normal !important;
+  line-height: 1.45 !important;
+}
+#quizOptions button:hover {
+  border-color: var(--ed-mint) !important;
+  background: rgba(20, 184, 166, 0.14) !important;
+}
+
+/* Fix JSME container width */
+#jsme_container,
+#jsmeContainer,
+.jsme-panel {
+  width: 100% !important;
+  min-width: 100% !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+}
+
+/* Fix Report custom name input clipping */
+#customRepName {
+  min-width: 200px !important;
+  flex: 1 1 200px !important;
+}
+#customRepSmiles {
+  min-width: 220px !important;
+  flex: 1 1 220px !important;
+}
+
+/* Tables rounded & crisp */
+.prop-table {
+  border-radius: 18px !important;
+  overflow: hidden !important;
+}
+.prop-table th {
+  font-family: var(--ed-mono) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  background: rgba(14, 165, 233, 0.10) !important;
+  color: #7dd3fc !important;
+}
+.prop-table td,
+.prop-table tr {
+  opacity: 1 !important; /* Prevent dimmed mid-scroll GSAP rows */
+}
+
+/* Telemetry Strip */
+.telemetry-strip {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  padding: 20px !important;
+  margin-top: 22px !important;
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--ed-border) !important;
+  background: rgba(5, 10, 16, 0.92) !important;
+}
+
+/* Mobile & Tablet */
+@media (max-width: 1024px) {
+  .ed-hero-bottom {
+    grid-template-columns: 1fr !important;
+    padding-top: 220px !important;
+  }
+  .ed-hero-scroll-btn { order: 3; justify-self: start; }
+  #bondMetricGrid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .telemetry-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 680px) {
+  .ed-hero-stage { padding: 102px 16px 26px !important; }
+  #bondMetricGrid,
+  #quizOptions,
+  .telemetry-strip { grid-template-columns: 1fr !important; }
+  .puture-dots { display: none !important; }
+}
