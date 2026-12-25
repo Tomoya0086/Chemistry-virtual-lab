@@ -452,6 +452,108 @@ section#report {
   border-top: 1px solid rgba(11, 25, 36, 0.06) !important;
 }
 
+/* Lab, Reactions & Footer: re-scope light ink variables so zero dark-on-dark text exists! */
+section#lab,
+section#reactions,
+footer,
+.ed-hero-lower {
+  --ink: #edf6f8 !important;
+  --mut: #a6c2d0 !important;
+  --dim: #82a3b3 !important;
+  --border: rgba(94, 234, 212, 0.16) !important;
+}
+
+section#reactions h3,
+section#reactions h4,
+section#reactions strong,
+section#reactions #rxnEquation,
+section#reactions #rxnReactantAName,
+section#reactions #rxnReactantBName,
+section#reactions #rxnProductName,
+section#reactions .rxn-eq-text,
+footer h3,
+footer h4,
+footer strong,
+footer a {
+  color: #f0f9fc !important;
+}
+
+/* Theory SMILES Interactive Token Track & Chips — crisp luminous labels */
+section#theory .smiles-token-track {
+  background: #091722 !important;
+  border: 1px solid rgba(11, 25, 36, 0.14) !important;
+  border-radius: 16px !important;
+  padding: 14px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+}
+section#theory .smiles-chip {
+  color: #7dd3fc !important;
+  background: rgba(14, 165, 233, 0.22) !important;
+  border: 1px solid rgba(56, 189, 248, 0.50) !important;
+  font-weight: 700 !important;
+  padding: 8px 14px !important;
+  border-radius: 10px !important;
+  cursor: pointer !important;
+}
+section#theory .smiles-chip.ester {
+  color: #fda4af !important;
+  background: rgba(244, 63, 94, 0.22) !important;
+  border-color: rgba(251, 113, 133, 0.50) !important;
+}
+section#theory .smiles-chip.ring {
+  color: #6ee7b7 !important;
+  background: rgba(16, 185, 129, 0.22) !important;
+  border-color: rgba(52, 211, 153, 0.50) !important;
+}
+section#theory .smiles-chip.acid {
+  color: #5eead4 !important;
+  background: rgba(20, 184, 166, 0.22) !important;
+  border-color: rgba(45, 212, 191, 0.50) !important;
+}
+
+/* Properties Lipinski Rule of 5 Gauge Cards — bright porcelain surface & crisp dark text */
+section#properties .gauge-card,
+section#properties .ro5-criterion,
+section#properties .ro5-card,
+section#properties .ro5-gauge-card,
+section#properties .ro5-metric,
+section#properties .ro5-grid > div {
+  background: #f4f9fa !important;
+  border: 1px solid rgba(11, 25, 36, 0.12) !important;
+  border-radius: 20px !important;
+  color: #0b1924 !important;
+}
+section#properties .gauge-card *,
+section#properties .ro5-criterion *,
+section#properties .ro5-grid > div *,
+section#properties .ro5-card *,
+section#properties .ro5-gauge-card *,
+section#properties .ro5-metric * {
+  color: #162e3d !important;
+}
+section#properties .gauge-card .gauge-val,
+section#properties .gauge-card strong,
+section#properties .ro5-criterion .crit-val {
+  color: #0b1924 !important;
+  font-weight: 700 !important;
+}
+section#properties .gauge-card .gauge-lbl,
+section#properties .gauge-card .gauge-limit,
+section#properties .gauge-card small,
+section#properties .ro5-criterion .crit-lbl {
+  color: #3d5668 !important;
+}
+section#properties .gauge-card .gauge-head,
+section#properties .gauge-card .gauge-status {
+  color: #0f766e !important;
+}
+section#properties .gauge-track {
+  background: rgba(11, 25, 36, 0.10) !important;
+  border-radius: 999px !important;
+}
+
 /* Lab & Reactions: Deep Obsidian-Teal Specimen Showcase (like AgriSense's #section-molecules) */
 section#lab,
 section#reactions {
