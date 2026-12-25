@@ -967,9 +967,9 @@ footer a { color: var(--emerald); text-decoration: none; font-weight: 600; }
     var dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: 0x0f766e, size: 0.08, transparent: true, opacity: 0.34 }));
     scene.add(dust);
 
-    // Position softly to the upper-left/right so hero typography stays razor legible
-    cluster.position.set(2.4, 0.8, -1.2);
-    cluster.scale.setScalar(1.25);
+    // Position cleanly to the right/upper-center so hero typography stays razor legible
+    cluster.position.set(3.45, 1.35, -1.5);
+    cluster.scale.setScalar(1.18);
 
     var scrollP = 0;
     window.addEventListener('scroll', function(){
@@ -988,8 +988,8 @@ footer a { color: var(--emerald); text-decoration: none; font-weight: 600; }
       var t = clock.getElapsedTime();
       cluster.rotation.y += (mouseNdc.x * 0.55 + scrollP * Math.PI * 2.2 - cluster.rotation.y) * 0.04;
       cluster.rotation.x += (-mouseNdc.y * 0.35 + scrollP * 1.1 + Math.sin(t * 0.4) * 0.08 - cluster.rotation.x) * 0.04;
-      cluster.position.x = 2.4 - Math.sin(scrollP * Math.PI) * 5.2 + mouseNdc.x * 0.45;
-      cluster.position.y = 0.8 - scrollP * 1.2 + Math.cos(t * 0.5) * 0.25 + mouseNdc.y * 0.3;
+      cluster.position.x = 3.45 - Math.sin(scrollP * Math.PI) * 5.2 + mouseNdc.x * 0.45;
+      cluster.position.y = 1.35 - scrollP * 1.2 + Math.cos(t * 0.5) * 0.25 + mouseNdc.y * 0.3;
       dust.rotation.y = t * 0.025 + mouseNdc.x * 0.06;
       renderer.render(scene, camera);
       requestAnimationFrame(tick);
@@ -1253,14 +1253,20 @@ footer a { color: var(--emerald); text-decoration: none; font-weight: 600; }
   function renderRxn(r){
     if(!r) return;
     activeRxn = r;
+    var aName = (r.reactants && r.reactants[0]) ? r.reactants[0].split('(')[0].trim() : 'Reactant A';
+    var bName = (r.reactants && r.reactants[1]) ? r.reactants[1].split('(')[0].trim() : 'Reactant B';
+    var pName = r.product_name || r.product || 'Product';
+    var aSmi = r.default_a || '';
+    var bSmi = r.default_b || '';
+    var pSmi = r.product || '';
     document.getElementById('rxnEq').innerText = r.equation || '';
-    document.getElementById('rxnAName').innerText = r.reactantAName || r.reactantA || 'Reactant A';
-    document.getElementById('rxnBName').innerText = r.reactantBName || r.reactantB || 'Reactant B';
-    document.getElementById('rxnPName').innerText = r.productName || r.product || 'Product';
+    document.getElementById('rxnAName').innerText = aName;
+    document.getElementById('rxnBName').innerText = bName;
+    document.getElementById('rxnPName').innerText = pName;
     document.getElementById('rxnMech').innerText = r.mechanism || '';
-    draw2D('rxnASvg', r.reactantA || '', true);
-    draw2D('rxnBSvg', r.reactantB || '', true);
-    draw2D('rxnPSvg', r.product || '', true);
+    draw2D('rxnASvg', aSmi, true);
+    draw2D('rxnBSvg', bSmi, true);
+    draw2D('rxnPSvg', pSmi, true);
   }
   fetch('/api/reactions').then(function(r){ return r.json(); }).then(function(list){
     if(!Array.isArray(list) || !list.length) return;
@@ -1275,7 +1281,7 @@ footer a { color: var(--emerald); text-decoration: none; font-weight: 600; }
 
   document.getElementById('rxnLoadBtn').addEventListener('click', function(){
     if(activeRxn && activeRxn.product){
-      loadMolecule(activeRxn.product, activeRxn.productName || 'Reaction Product');
+      loadMolecule(activeRxn.product, activeRxn.product_name || 'Reaction Product');
       document.getElementById('lab').scrollIntoView({ behavior: 'smooth' });
     }
   });
