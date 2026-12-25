@@ -24,7 +24,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/editorial-theme.css?v=3">
 
 <style>
 /* ==========================================================================
@@ -1246,7 +1245,7 @@ nav.links.nav-pill-track {
 
 .tele-pulse-dot.emerald { background: var(--acc2); box-shadow: 0 0 8px var(--acc2); }
 .tele-pulse-dot.cyan { background: var(--acc3); box-shadow: 0 0 8px var(--acc3); }
-.tele-pulse-dot.purple { background: #b388ff; box-shadow: 0 0 8px #b388ff; }
+.tele-pulse-dot.purple { background: #14b8a6; box-shadow: 0 0 8px rgba(20, 184, 166, 0.55); }
 
 .tele-val {
   font-family: var(--mono);
@@ -1598,7 +1597,7 @@ input:focus, select:focus {
 }
 
 .bento-badge.emerald { color: var(--acc2); }
-.bento-badge.purple { color: #c084fc; }
+.bento-badge.purple { color: #0f766e; }
 
 .smiles-token-track {
   display: flex;
@@ -1725,7 +1724,7 @@ input:focus, select:focus {
 .crit-num {
   font-family: var(--mono);
   font-size: 10px;
-  color: #c084fc;
+  color: #0d9488;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   margin-bottom: 4px;
@@ -1902,8 +1901,8 @@ input:focus, select:focus {
 }
 
 .gauge-fill.purple {
-  background: linear-gradient(90deg, #c084fc, #3d8bff);
-  box-shadow: 0 0 8px rgba(192, 132, 252, 0.6);
+  background: linear-gradient(90deg, #14b8a6, #0ea5e9);
+  box-shadow: 0 0 8px rgba(20, 184, 166, 0.35);
 }
 
 .gauge-foot {
@@ -2170,6 +2169,7 @@ footer {
   color: var(--acc);
 }
 </style>
+<link rel="stylesheet" href="assets/editorial-theme.css?v=4">
 </head>
 <body>
 
@@ -2408,7 +2408,7 @@ footer {
       <div class="card" id="motdCard" style="margin-top:24px;border:1px solid rgba(0,240,255,0.22);background:linear-gradient(135deg, rgba(2,6,23,0.85) 0%, rgba(15,23,42,0.65) 100%);padding:18px 24px">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px">
           <div style="display:flex;align-items:center;gap:10px">
-            <span style="background:linear-gradient(135deg,#3d8bff,#00ff9d);color:#020617;font-family:var(--mono);font-size:11px;font-weight:700;padding:4px 10px;border-radius:9999px">
+            <span style="background:linear-gradient(135deg,#0d9488,#0ea5e9);color:#ffffff;font-family:var(--mono);font-size:11px;font-weight:700;padding:4px 10px;border-radius:9999px">
               FEATURED &bull; MOLECULE OF THE DAY
             </span>
             <span id="motdDateBadge" style="color:var(--dim);font-size:12px;font-family:var(--mono)">Daily Educational Highlight</span>
@@ -5246,7 +5246,7 @@ function render2DDiagram(smiles){
   } else if(clean === 'CN1C=NC2=C1C(=O)N(C(=O)N2C)C'){
     // --- 6. CAFFEINE (C8H10N4O2) ---
     svg += '<polygon points="-60,-35 -20,-35 5,0 -20,35 -60,35 -75,0" fill="rgba(0, 240, 255, 0.05)" stroke="#00f0ff" stroke-width="2.5" stroke-linejoin="round"/>';
-    svg += '<polygon points="5,0 45,-25 70,0 45,25" fill="rgba(192, 132, 252, 0.05)" stroke="#c084fc" stroke-width="2.5" stroke-linejoin="round"/>';
+    svg += '<polygon points="5,0 45,-25 70,0 45,25" fill="rgba(14, 165, 233, 0.08)" stroke="#0284c7" stroke-width="2.5" stroke-linejoin="round"/>';
 
     svg += '<line x1="-20" y1="-35" x2="-20" y2="-62" stroke="#ff4d6d" stroke-width="2.5"/>';
     svg += '<circle cx="-20" cy="-66" r="8" fill="#ff4d6d" stroke="#fff" stroke-width="1.5"/>';
@@ -5262,8 +5262,8 @@ function render2DDiagram(smiles){
     svg += '<circle cx="-20" cy="35" r="9" fill="#0b1736" stroke="#38bdf8" stroke-width="1.8"/>';
     svg += '<text x="-20" y="38" fill="#38bdf8" font-size="9" font-family="monospace" font-weight="bold" text-anchor="middle">N</text>';
 
-    svg += '<circle cx="45" cy="-25" r="9" fill="#0b1736" stroke="#c084fc" stroke-width="1.8"/>';
-    svg += '<text x="45" y="-22" fill="#c084fc" font-size="9" font-family="monospace" font-weight="bold" text-anchor="middle">N</text>';
+    svg += '<circle cx="45" cy="-25" r="9" fill="#0b1736" stroke="#0284c7" stroke-width="1.8"/>';
+    svg += '<text x="45" y="-22" fill="#0284c7" font-size="9" font-family="monospace" font-weight="bold" text-anchor="middle">N</text>';
 
     svg += '<text x="0" y="118" fill="#38bdf8" font-size="11.5" font-family="monospace" font-weight="bold" text-anchor="middle" letter-spacing="1">CAFFEINE (C₈H₁₀N₄O₂)</text>';
     svg += '<text x="0" y="134" fill="#00ff9d" font-size="9" font-family="monospace" text-anchor="middle">1,3,7-Trimethylxanthine &bull; CNS Adenosine Receptor Antagonist</text>';
@@ -5343,7 +5343,7 @@ function render2DDiagram(smiles){
         var ax = Math.round(rRing * Math.cos(a) * 10) / 10;
         var ay = Math.round(rRing * Math.sin(a) * 10) / 10;
         var sym = (atoms[i] || 'C').toUpperCase();
-        var col = sym === 'O' ? '#ff4d6d' : (sym === 'N' ? '#c084fc' : (sym === 'S' ? '#fbbf24' : '#38bdf8'));
+        var col = sym === 'O' ? '#ff4d6d' : (sym === 'N' ? '#0284c7' : (sym === 'S' ? '#fbbf24' : '#38bdf8'));
         svg += '<circle cx="' + ax + '" cy="' + ay + '" r="8" fill="#071026" stroke="' + col + '" stroke-width="2"/>';
         svg += '<text x="' + ax + '" y="' + (ay + 3.5) + '" fill="' + col + '" font-size="9" font-family="monospace" font-weight="bold" text-anchor="middle">' + sym + '</text>';
       }
@@ -5361,7 +5361,7 @@ function render2DDiagram(smiles){
         var xA = startX + i * step;
         var yA = (i % 2 === 0 ? 20 : -20);
         var sym = (atoms[i] || 'C').toUpperCase();
-        var col = sym === 'O' ? '#ff4d6d' : (sym === 'N' ? '#c084fc' : (sym === 'S' ? '#fbbf24' : '#38bdf8'));
+        var col = sym === 'O' ? '#ff4d6d' : (sym === 'N' ? '#0284c7' : (sym === 'S' ? '#fbbf24' : '#38bdf8'));
         svg += '<circle cx="' + xA + '" cy="' + yA + '" r="10" fill="#071026" stroke="' + col + '" stroke-width="2"/>';
         svg += '<text x="' + xA + '" y="' + (yA + 3.5) + '" fill="' + col + '" font-size="9" font-family="monospace" font-weight="bold" text-anchor="middle">' + sym + '</text>';
       }
@@ -7030,19 +7030,19 @@ var SpaceStage = (function(){
     camera = new THREE.PerspectiveCamera(50, width / height, 0.1, 1000);
     camera.position.set(0, 0, 20);
 
-    // 1. VOLUMETRIC MYSTERIOUS LIGHTING (Deep blues, cyan highlights & violet underglow)
-    var ambLight = new THREE.AmbientLight(0x050a15, 2.0);
+    // 1. VOLUMETRIC CHEMISTRY LIGHTING (Clean teal, cyan & cobalt — zero violet)
+    var ambLight = new THREE.AmbientLight(0x051018, 2.0);
     scene.add(ambLight);
 
-    var blueKeyLight = new THREE.PointLight(0x3d8bff, 4.5, 60);
+    var blueKeyLight = new THREE.PointLight(0x0ea5e9, 4.0, 60);
     blueKeyLight.position.set(9, 9, 14);
     scene.add(blueKeyLight);
 
-    var cyanRimLight = new THREE.PointLight(0x00f0ff, 3.2, 45);
+    var cyanRimLight = new THREE.PointLight(0x2dd4bf, 3.2, 45);
     cyanRimLight.position.set(-9, -6, 10);
     scene.add(cyanRimLight);
 
-    var violetUnderLight = new THREE.PointLight(0x8b5cf6, 2.5, 50);
+    var violetUnderLight = new THREE.PointLight(0x14b8a6, 2.5, 50);
     violetUnderLight.position.set(0, -9, 6);
     scene.add(violetUnderLight);
 

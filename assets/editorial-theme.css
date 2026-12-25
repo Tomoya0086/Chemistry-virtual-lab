@@ -1,52 +1,49 @@
 /* ==========================================================================
-   CHEMLAB — AGRISENSE-INSPIRED EDITORIAL CHEMISTRY DESIGN SYSTEM
-   Cohesive across ALL 8 chapters:
-     Porcelain Lab (#F3F7FA) alternating with Deep Molecular Obsidian (#060E17)
+   CHEMLAB — AGRISENSE-INSPIRED EDITORIAL CHEMISTRY THEME (v4 — ZERO PURPLE)
+   Loaded AFTER inline <style> so every single chapter matches Page 1.
+   Palette: Porcelain White (#F2F7F9) • Mint-Teal (#0D9488 / #14B8A6 / #2DD4BF)
+            Deep Slate-Obsidian (#08151D) • Soft Cyan (#0EA5E9 / #0284C7)
    ========================================================================== */
 
 :root {
-  --ed-porcelain: #f3f7fa;
-  --ed-mist: #eaf2f6;
-  --ed-obsidian: #050b12;
-  --ed-slate-dark: #091522;
-  --ed-ink: #0c1924;
-  --ed-ink-muted: #465e70;
-  --ed-ink-light: #eef6fb;
-  --ed-ink-light-muted: #98b4c7;
-  --ed-teal: #0d9488;
-  --ed-mint: #2dd4bf;
-  --ed-cyan: #0ea5e9;
+  --bg: #f2f7f9 !important;
+  --bg-deep: #e8f1f5 !important;
+  --panel: rgba(255, 255, 255, 0.88) !important;
+  --panel-hover: rgba(255, 255, 255, 0.96) !important;
+  --border: rgba(11, 25, 36, 0.09) !important;
+  --border-glow: rgba(13, 148, 136, 0.35) !important;
+  --ink: #0b1924 !important;
+  --mut: #3c5567 !important;
+  --dim: #5d7688 !important;
+  --acc: #0d9488 !important;
+  --acc-glow: rgba(13, 148, 136, 0.22) !important;
+  --acc2: #14b8a6 !important;
+  --acc2-glow: rgba(20, 184, 166, 0.22) !important;
+  --acc3: #0284c7 !important;
+  --blue: #0284c7 !important;
+  --blue-fill: #0d9488 !important;
+  --blue-700: #0f766e !important;
+  --blue-300: #5eead4 !important;
+  --warn: #d97706 !important;
+  --bad: #e11d48 !important;
+  --r: 22px !important;
+  --r-btn: 999px !important;
+  --font-main: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif !important;
   --ed-serif: 'Playfair Display', Georgia, serif;
-  --ed-sans: 'Plus Jakarta Sans', 'Space Grotesk', system-ui, sans-serif;
   --ed-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --ed-radius: 26px;
-  --ed-radius-lg: 32px;
-
-  /* Base token harmony */
-  --bg: #f3f7fa;
-  --bg-deep: #eaf2f6;
-  --acc: #0284c7;
-  --acc2: #0d9488;
-  --acc3: #0ea5e9;
-  --r: 18px;
-  --r-btn: 999px;
-  --font-main: 'Plus Jakarta Sans', 'Space Grotesk', system-ui, sans-serif;
 }
 
+/* Override global background & disable distracting neon/violet canvas */
 html, body {
-  font-family: var(--ed-sans) !important;
-  background: var(--ed-porcelain) !important;
-  color: var(--ed-ink) !important;
+  background: #f2f7f9 !important;
+  color: #0b1924 !important;
+  font-family: var(--font-main) !important;
   overflow-x: hidden !important;
 }
-
-/* Soft ambient canvas only gently visible in dark specimen chapters */
 #spaceStage.space-stage {
-  opacity: 0.14 !important;
-  pointer-events: none !important;
+  display: none !important;
 }
-
-/* Hide legacy floating cursor & overlapping bottom-left chapter pill */
+#scrollLaser,
 #putureCursor,
 .puture-cursor,
 #chapterHud,
@@ -56,49 +53,69 @@ html, body {
   pointer-events: none !important;
 }
 
-/* Keep GSAP reveals from hiding rows or cards mid-scroll */
+/* Kill ALL purple/violet remnants everywhere */
+.tele-pulse-dot.purple,
+.tele-pulse-dot {
+  background: #14b8a6 !important;
+  box-shadow: 0 0 8px rgba(20, 184, 166, 0.55) !important;
+}
+.bento-badge.purple,
+.bento-badge {
+  color: #0f766e !important;
+  background: rgba(20, 184, 166, 0.12) !important;
+  border-color: rgba(20, 184, 166, 0.25) !important;
+}
+.gauge-fill.purple,
+.gauge-fill {
+  background: linear-gradient(90deg, #14b8a6, #0ea5e9) !important;
+  box-shadow: none !important;
+}
+.gauge-fill.danger {
+  background: linear-gradient(90deg, #f43f5e, #fb7185) !important;
+}
+
+/* Clean Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #e8f1f5 !important; }
+::-webkit-scrollbar-thumb { background: rgba(13, 148, 136, 0.42) !important; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #0d9488 !important; }
+
+/* Never leave GSAP reveal items faded */
 section .card,
 section .bond-metric-card,
 section .prop-table tr,
 section .prop-table td,
 section .ro5-card,
 section .tele-item,
-section .rxn-card {
+section .bento-card {
   opacity: 1 !important;
 }
 
 /* ==========================================================================
-   TOP INSTITUTIONAL BAR (Crisp high-contrast porcelain)
+   TOP INSTITUTIONAL BAR (Soft Porcelain — high contrast)
    ========================================================================== */
 .inst-bar {
   position: relative;
   z-index: 50;
-  background: rgba(243, 247, 250, 0.96) !important;
-  border-bottom: 1px solid rgba(12, 25, 36, 0.08) !important;
+  background: rgba(242, 247, 249, 0.96) !important;
+  border-bottom: 1px solid rgba(11, 25, 36, 0.08) !important;
   padding: 6px 18px !important;
   font-size: 11px !important;
 }
-.inst-bar,
-.inst-bar div,
-.inst-bar span,
-.inst-bar .inst-tag {
-  color: #364f61 !important;
+.inst-bar, .inst-bar div, .inst-bar span, .inst-bar .inst-tag {
+  color: #3d5668 !important;
 }
-.inst-bar strong {
-  color: #0b1924 !important;
-  font-weight: 700 !important;
-}
+.inst-bar strong { color: #0b1924 !important; }
 .inst-bar .status-badge {
-  background: rgba(14, 165, 233, 0.10) !important;
-  color: #0369a1 !important;
-  border: 1px solid rgba(14, 165, 233, 0.25) !important;
+  background: rgba(20, 184, 166, 0.12) !important;
+  color: #0f766e !important;
+  border: 1px solid rgba(20, 184, 166, 0.28) !important;
   border-radius: 999px !important;
-  font-size: 10px !important;
   padding: 2px 9px !important;
 }
 
 /* ==========================================================================
-   FLOATING FROSTED PILL NAVBAR (AgriSense Signature Chrome)
+   FLOATING FROSTED PILL NAVBAR (AgriSense Signature Header)
    ========================================================================== */
 header.floating-header {
   position: fixed !important;
@@ -113,9 +130,8 @@ header.floating-header {
   pointer-events: none;
   transition: top 0.3s ease !important;
 }
-header.floating-header.scrolled {
-  top: 12px !important;
-}
+header.floating-header.scrolled { top: 12px !important; }
+
 .nav-island-bar {
   pointer-events: auto;
   max-width: 1320px !important;
@@ -126,53 +142,45 @@ header.floating-header.scrolled {
   background: rgba(255, 255, 255, 0.88) !important;
   backdrop-filter: blur(18px) !important;
   -webkit-backdrop-filter: blur(18px) !important;
-  border: 1px solid rgba(12, 25, 36, 0.10) !important;
-  box-shadow: 0 12px 36px rgba(7, 21, 33, 0.11) !important;
+  border: 1px solid rgba(11, 25, 36, 0.09) !important;
+  box-shadow: 0 10px 34px rgba(7, 21, 33, 0.10) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
   gap: 8px !important;
   overflow: visible !important;
-  color: #0c1924 !important;
-}
-header.floating-header.scrolled .nav-island-bar {
-  background: rgba(255, 255, 255, 0.92) !important;
-  border-color: rgba(12, 25, 36, 0.12) !important;
-  box-shadow: 0 14px 40px rgba(7, 21, 33, 0.16) !important;
 }
 .brand-icon-wrap {
-  width: 32px !important;
-  height: 32px !important;
+  width: 32px !important; height: 32px !important;
   border-radius: 999px !important;
   background: linear-gradient(135deg, #14b8a6, #0ea5e9) !important;
   color: #fff !important;
   border: 0 !important;
-  box-shadow: 0 4px 14px rgba(20, 184, 166, 0.35) !important;
+  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.32) !important;
   flex-shrink: 0 !important;
 }
 .brand-text h1 {
   font-family: var(--ed-serif) !important;
   font-size: 15px !important;
   font-weight: 700 !important;
-  color: #0c1924 !important;
+  color: #0b1924 !important;
   white-space: nowrap !important;
 }
 .brand-text span {
   font-family: var(--ed-mono) !important;
   font-size: 8.5px !important;
   letter-spacing: 0.12em !important;
-  color: #0f6d82 !important;
+  color: #0f766e !important;
   white-space: nowrap !important;
 }
 .nav-pill-track {
   background: transparent !important;
   border: 0 !important;
-  padding: 2px !important;
   gap: 2px !important;
 }
 .nav-sliding-pill {
-  background: rgba(14, 165, 233, 0.12) !important;
-  border: 1px solid rgba(14, 165, 233, 0.28) !important;
+  background: rgba(20, 184, 166, 0.14) !important;
+  border: 1px solid rgba(20, 184, 166, 0.30) !important;
   border-radius: 999px !important;
 }
 .nav-link-item {
@@ -180,76 +188,63 @@ header.floating-header.scrolled .nav-island-bar {
   padding: 6px 9px !important;
   font-size: 11.5px !important;
   font-weight: 600 !important;
-  color: #2c4355 !important;
+  color: #354e60 !important;
   white-space: nowrap !important;
 }
 .nav-link-item .nav-num { display: none !important; }
-.nav-link-item.active,
-.nav-link-item:hover { color: #0369a1 !important; }
-
+.nav-link-item.active, .nav-link-item:hover { color: #0f766e !important; }
 .ctrl-btn {
   border-radius: 999px !important;
   padding: 6px 10px !important;
   font-size: 10.5px !important;
   font-family: var(--ed-mono) !important;
-  background: rgba(12, 25, 36, 0.06) !important;
-  border: 1px solid rgba(12, 25, 36, 0.12) !important;
-  color: #0c1924 !important;
+  background: rgba(11, 25, 36, 0.05) !important;
+  border: 1px solid rgba(11, 25, 36, 0.12) !important;
+  color: #0b1924 !important;
   white-space: nowrap !important;
 }
-.nav-island-progress {
-  bottom: 0 !important;
-  left: 24px !important;
-  right: 24px !important;
-  border-radius: 999px !important;
-  overflow: hidden !important;
-}
-.nav-island-progress-bar {
-  background: linear-gradient(90deg, #14b8a6, #0ea5e9) !important;
-}
+.nav-island-progress { left: 24px !important; right: 24px !important; border-radius: 999px !important; }
+.nav-island-progress-bar { background: linear-gradient(90deg, #14b8a6, #0ea5e9) !important; }
 
 @media (max-width: 1180px) {
-  .brand-text span { display: none !important; }
+  .brand-text span, #themeStatusText { display: none !important; }
   .nav-link-item { padding: 5px 7px !important; font-size: 11px !important; }
-  #themeStatusText { display: none !important; }
 }
 @media (max-width: 1040px) {
   .nav-pill-track { display: none !important; }
-  .menu-toggle { display: inline-flex !important; border-radius: 999px !important; color: #0c1924 !important; }
+  .menu-toggle { display: inline-flex !important; border-radius: 999px !important; color: #0b1924 !important; }
 }
 
-/* ==========================================================================
-   RIGHT-SIDE DOT RAIL (AgriSense Progress Dots)
-   ========================================================================== */
+/* Right-Side Progress Dots (Clean AgriSense Rail) */
 .puture-dots {
-  right: 14px !important;
+  right: 16px !important;
   gap: 10px !important;
-  background: rgba(10, 22, 34, 0.42) !important;
-  backdrop-filter: blur(10px) !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(12px) !important;
   padding: 12px 6px !important;
   border-radius: 999px !important;
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(11, 25, 36, 0.10) !important;
+  box-shadow: 0 8px 24px rgba(7, 21, 33, 0.08) !important;
 }
 .puture-dots .p-dot {
-  width: 6px !important;
-  height: 6px !important;
+  width: 6px !important; height: 6px !important;
   border-radius: 999px !important;
-  background: rgba(255, 255, 255, 0.55) !important;
-  transition: height 0.25s ease, background 0.25s ease !important;
+  background: rgba(11, 25, 36, 0.25) !important;
+  border: 0 !important;
 }
 .puture-dots .p-dot.active {
   height: 20px !important;
-  background: #2dd4bf !important;
-  box-shadow: 0 0 10px rgba(45, 212, 191, 0.7) !important;
+  background: #0d9488 !important;
+  box-shadow: 0 0 8px rgba(13, 148, 136, 0.45) !important;
 }
 
 /* ==========================================================================
-   CHAPTER 01 — PORCELAIN → OBSIDIAN HERO WITH FLASK & MOLECULE ART
+   CHAPTER 01 — EDITORIAL PORCELAIN → OBSIDIAN HERO
    ========================================================================== */
 section#home.hero {
   position: relative !important;
   padding: 0 !important;
-  background: #050b12 !important;
+  background: #050d13 !important;
   overflow: hidden !important;
 }
 section#home .hero-glow-mesh { display: none !important; }
@@ -265,7 +260,7 @@ section#home .hero-glow-mesh { display: none !important; }
   justify-content: space-between;
   padding: 86px 28px 26px;
   overflow: hidden;
-  background: linear-gradient(180deg, #f3f7fa 0%, #eff5f8 86%, #050b12 86.2%, #050b12 100%);
+  background: linear-gradient(180deg, #f3f7fa 0%, #eff5f8 86%, #050d13 86.2%, #050d13 100%);
 }
 .ed-hero-art {
   position: absolute;
@@ -283,18 +278,11 @@ section#home .hero-glow-mesh { display: none !important; }
   mask-image: linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%);
 }
 .ed-hero-scrim {
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  height: 84px;
-  background: linear-gradient(180deg, transparent 0%, rgba(5, 11, 18, 0.72) 72%, #050b12 100%);
-  pointer-events: none;
-  z-index: 1;
+  position: absolute; left: 0; right: 0; bottom: 0; height: 80px;
+  background: linear-gradient(180deg, transparent 0%, rgba(5, 13, 19, 0.72) 72%, #050d13 100%);
+  pointer-events: none; z-index: 1;
 }
-.ed-hero-title-wrap {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-}
+.ed-hero-title-wrap { position: relative; z-index: 2; text-align: center; }
 .ed-hero-wordmark {
   margin: 0;
   font-family: var(--ed-serif);
@@ -302,7 +290,7 @@ section#home .hero-glow-mesh { display: none !important; }
   font-weight: 600;
   line-height: 0.96;
   letter-spacing: 0.1em;
-  color: #0b1824;
+  color: #0b1924;
 }
 .ed-hero-kicker {
   margin-top: 6px;
@@ -311,11 +299,10 @@ section#home .hero-glow-mesh { display: none !important; }
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #0f6d82;
+  color: #0f766e;
 }
 .ed-hero-bottom {
-  position: relative;
-  z-index: 3;
+  position: relative; z-index: 3;
   width: min(1220px, calc(100% - 28px));
   margin: auto auto 0;
   display: grid;
@@ -326,88 +313,54 @@ section#home .hero-glow-mesh { display: none !important; }
 .ed-hero-glass {
   background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(12, 25, 36, 0.08);
-  border-radius: 24px;
-  padding: 15px 18px;
-  box-shadow: 0 18px 46px rgba(7, 20, 32, 0.16);
-  color: #0c1924;
+  border: 1px solid rgba(11, 25, 36, 0.08);
+  border-radius: 26px;
+  padding: 16px 18px;
+  box-shadow: 0 18px 46px rgba(7, 20, 32, 0.14);
+  color: #0b1924;
 }
 .ed-hero-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: var(--ed-mono);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #0f6d82;
-  margin-bottom: 6px;
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--ed-mono); font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: #0f766e; margin-bottom: 6px;
 }
-.ed-hero-glass p {
-  margin: 0 !important;
-  font-size: 0.82rem !important;
-  line-height: 1.48 !important;
-  color: #24394a !important;
-}
+.ed-hero-glass p { margin: 0 !important; font-size: 0.82rem !important; line-height: 1.48 !important; color: #2a4253 !important; }
 .ed-hero-scroll-btn {
   justify-self: center;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: rgba(5, 11, 18, 0.78);
-  border: 1px solid rgba(148, 210, 232, 0.25);
-  color: #e8f5fa;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 16px; border-radius: 999px;
+  background: rgba(5, 13, 19, 0.78);
+  border: 1px solid rgba(45, 212, 191, 0.28);
+  color: #e6f7f5;
   backdrop-filter: blur(12px);
-  font-family: var(--ed-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  text-decoration: none;
-  white-space: nowrap;
+  font-family: var(--ed-mono); font-size: 0.64rem;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  text-decoration: none; white-space: nowrap;
 }
-.ed-hero-live {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 13px 15px;
-}
+.ed-hero-live { display: flex; align-items: center; gap: 12px; padding: 13px 15px; }
 .ed-live-thumb {
-  width: 56px; height: 56px;
-  border-radius: 14px;
-  flex-shrink: 0;
-  background: radial-gradient(circle at 30% 30%, #2dd4bf, #061826 75%);
+  width: 56px; height: 56px; border-radius: 15px; flex-shrink: 0;
+  background: radial-gradient(circle at 30% 30%, #2dd4bf, #061b24 75%);
   border: 1px solid rgba(45, 212, 191, 0.42);
-  display: grid;
-  place-items: center;
-  color: #ccfbf1;
+  display: grid; place-items: center; color: #ccfbf1;
 }
-.ed-live-dot {
-  width: 7px; height: 7px;
-  border-radius: 999px;
-  background: #10b981;
-  box-shadow: 0 0 10px #10b981;
-}
+.ed-live-dot { width: 7px; height: 7px; border-radius: 999px; background: #10b981; box-shadow: 0 0 8px #10b981; }
 .ed-live-title { font-size: 0.88rem; font-weight: 700; color: #0b1924; margin-bottom: 5px; }
 .ed-live-cta {
   display: inline-flex; align-items: center; gap: 6px;
-  background: #0b1824; color: #f3f7fa;
+  background: #0b1924; color: #f3f7fa;
   padding: 6px 13px; border-radius: 999px;
   font-size: 0.76rem; font-weight: 600; text-decoration: none;
 }
-.ed-live-cta:hover { background: #0f6d82; }
+.ed-live-cta:hover { background: #0f766e; }
 
-/* Dark Obsidian Lower Overview (MOTD + KPIs) */
+/* Dark Obsidian Lower Overview (Split-feeling transition card) */
 .ed-hero-lower {
-  position: relative;
-  z-index: 2;
   background:
-    radial-gradient(circle at 18% 20%, rgba(20, 184, 166, 0.14), transparent 45%),
-    linear-gradient(180deg, #050b12 0%, #07131f 100%);
-  color: #eef6fb;
+    radial-gradient(circle at 18% 25%, rgba(20, 184, 166, 0.14), transparent 46%),
+    linear-gradient(180deg, #050d13 0%, #091720 100%);
+  color: #edf6f8;
   padding: 58px 0 68px;
 }
 .ed-hero-lower .hero-badge-row .badge {
@@ -420,52 +373,71 @@ section#home .hero-glow-mesh { display: none !important; }
   font-family: var(--ed-serif) !important;
   font-size: clamp(2rem, 3.8vw, 3rem) !important;
   line-height: 1.08 !important;
-  color: #f3f9fc !important;
+  color: #f3faf9 !important;
   margin: 14px 0 12px !important;
 }
-.ed-hero-lower p { color: #9eb7ca !important; }
-.ed-hero-lower #motdCard,
-.ed-hero-lower .telemetry-strip {
-  border-radius: var(--ed-radius) !important;
-  background: rgba(9, 22, 34, 0.78) !important;
-  border: 1px solid rgba(148, 210, 232, 0.18) !important;
-  backdrop-filter: blur(18px) !important;
+.ed-hero-lower p { color: #a1bcc9 !important; }
+.ed-hero-lower #motdCard {
+  background: rgba(9, 25, 34, 0.85) !important;
+  border: 1px solid rgba(45, 212, 191, 0.24) !important;
+  border-radius: 28px !important;
   box-shadow: 0 22px 54px rgba(0, 0, 0, 0.36) !important;
 }
+.ed-hero-lower #motdCard h3 { color: #ffffff !important; }
+.ed-hero-lower #motdCard p { color: #b2cbd7 !important; }
+.ed-hero-lower .telemetry-strip {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border-radius: 26px !important;
+  padding: 20px !important;
+  margin-top: 22px !important;
+}
+.ed-hero-lower .tele-val { color: #5eead4 !important; font-family: var(--ed-mono) !important; }
+.ed-hero-lower .tele-lbl { color: #9db8c5 !important; }
+.ed-hero-lower .tele-sub { color: #7fa0b0 !important; }
 
 /* ==========================================================================
-   UNIVERSAL SECTION SPACING & SAFE RIGHT MARGIN FOR DOT RAIL
+   UNIVERSAL SECTION SPACING & EDITORIAL TYPOGRAPHY (ALL CHAPTERS)
    ========================================================================== */
 main section {
   position: relative !important;
   z-index: 2 !important;
-  padding: 84px 0 !important;
-  overflow-x: hidden !important;
+  padding: 88px 0 !important;
+  border: 0 !important;
 }
 main section .wrap {
   max-width: 1240px !important;
   margin: 0 auto !important;
-  padding-left: 24px !important;
-  padding-right: 48px !important;
+  padding: 0 48px 0 24px !important;
 }
+.sechead { margin-bottom: 34px !important; }
 .sechead .kicker {
   font-family: var(--ed-mono) !important;
   font-size: 0.7rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.2em !important;
   text-transform: uppercase !important;
+  color: #0d9488 !important;
 }
 .sechead h2 {
   font-family: var(--ed-serif) !important;
   font-weight: 600 !important;
-  font-size: clamp(1.9rem, 3.4vw, 2.85rem) !important;
-  line-height: 1.1 !important;
+  font-size: clamp(2rem, 3.6vw, 3rem) !important;
+  line-height: 1.08 !important;
   letter-spacing: -0.02em !important;
+  color: #0b1924 !important;
+}
+.sechead p {
+  color: #466072 !important;
+  font-size: 0.98rem !important;
+  max-width: 720px !important;
 }
 
 /* ==========================================================================
-   PORCELAIN EDITORIAL CHAPTERS (#theory, #properties, #compare, #quiz, #report)
-   Exact AgriSense light frosted-card editorial aesthetic!
+   EVERY INNER CHAPTER — UNIFIED AGRISENSE PORCELAIN + MINT-TEAL GLASS STYLE
    ========================================================================== */
 section#theory,
 section#properties,
@@ -473,286 +445,204 @@ section#compare,
 section#quiz,
 section#report {
   background:
-    radial-gradient(circle at 12% 18%, rgba(45, 212, 191, 0.12), transparent 42%),
-    radial-gradient(circle at 88% 78%, rgba(14, 165, 233, 0.10), transparent 44%),
-    linear-gradient(180deg, #f3f7fa 0%, #ebf3f7 100%) !important;
-  color: var(--ed-ink) !important;
-  border-top: 1px solid rgba(12, 25, 36, 0.06) !important;
+    radial-gradient(circle at 12% 18%, rgba(45, 212, 191, 0.14), transparent 44%),
+    radial-gradient(circle at 88% 76%, rgba(14, 165, 233, 0.10), transparent 46%),
+    linear-gradient(180deg, #f3f8f7 0%, #ebf3f6 100%) !important;
+  color: #0b1924 !important;
+  border-top: 1px solid rgba(11, 25, 36, 0.06) !important;
 }
-section#compare,
-section#report {
+
+/* Lab & Reactions: Deep Obsidian-Teal Specimen Showcase (like AgriSense's #section-molecules) */
+section#lab,
+section#reactions {
   background:
-    radial-gradient(circle at 82% 20%, rgba(20, 184, 166, 0.11), transparent 44%),
-    linear-gradient(180deg, #ebf3f7 0%, #f3f7fa 100%) !important;
+    radial-gradient(circle at 18% 24%, rgba(20, 184, 166, 0.18), transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(14, 165, 233, 0.14), transparent 46%),
+    linear-gradient(180deg, #07141d 0%, #050c12 100%) !important;
+  color: #edf6f8 !important;
 }
+section#lab .sechead .kicker,
+section#reactions .sechead .kicker { color: #5eead4 !important; }
+section#lab .sechead h2,
+section#reactions .sechead h2 { color: #f2f9fb !important; }
+section#lab .sechead p,
+section#reactions .sechead p { color: #9db8c7 !important; }
 
-/* Headings & text inside Porcelain chapters */
-section#theory .sechead .kicker,
-section#properties .sechead .kicker,
-section#compare .sechead .kicker,
-section#quiz .sechead .kicker,
-section#report .sechead .kicker {
-  color: #0d9488 !important;
-}
-section#theory h2, section#theory h3, section#theory h4,
-section#properties h2, section#properties h3, section#properties h4,
-section#compare h2, section#compare h3, section#compare h4,
-section#quiz h2, section#quiz h3, section#quiz h4,
-section#report h2, section#report h3, section#report h4 {
-  color: #0b1824 !important;
-}
-section#theory p, section#theory li,
-section#properties p, section#properties li,
-section#compare p,
-section#quiz p,
-section#report p {
-  color: #395163 !important;
-}
-
-/* Frosted white rounded editorial cards inside Porcelain chapters */
+/* Frosted White Editorial Cards (Chapters 02, 04, 05, 06, 08) */
 section#theory .card,
 section#properties .card,
 section#properties .ro5-dashboard,
 section#compare .card,
 section#quiz .card,
 section#report .card {
-  background: rgba(255, 255, 255, 0.86) !important;
-  border: 1px solid rgba(12, 25, 36, 0.09) !important;
-  border-radius: var(--ed-radius-lg) !important;
-  box-shadow: 0 18px 48px rgba(7, 21, 33, 0.08) !important;
-  backdrop-filter: blur(16px) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
-  color: #0c1924 !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  border: 1px solid rgba(11, 25, 36, 0.08) !important;
+  border-radius: 30px !important;
+  box-shadow: 0 20px 52px rgba(7, 21, 33, 0.08) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  color: #0b1924 !important;
 }
 
-/* Sub-cards inside Porcelain chapters — enforce crisp dark ink on light cards */
+/* Force ALL inner sub-cards & inline-styled dark panels inside light chapters to soft porcelain */
+section#theory .bento-card,
 section#theory .rule-card,
-section#theory [style*="background:rgba(2,6,23"],
-section#theory [style*="background: rgba(2, 6, 23"],
+section#theory .smiles-token,
+section#theory [style*="background:"],
 section#properties .ro5-card,
+section#properties .sim-card,
 section#properties [style*="background:rgba(2,6,23"],
+section#properties [style*="background:rgba(15,23,42"],
+section#properties [style*="background:rgba(0,240,255,0.03"],
+section#properties [style*="background:rgba(255,255,255,0.0"],
+section#quiz [style*="background:rgba(2,6,23"],
+section#quiz [style*="background:rgba(0,240,255,0.04"],
+section#quiz [style*="background:rgba(61,139,255,0.06"],
+section#quiz [style*="background:rgba(255,255,255,0.02"],
 section#report [style*="background:rgba(2,6,23"],
-section#quiz [style*="background:rgba(2,6,23"] {
-  background: #f4f9fc !important;
-  border: 1px solid rgba(12, 25, 36, 0.10) !important;
+section#report [style*="background:rgba(15,23,42"] {
+  background: #f4f9fa !important;
+  border: 1px solid rgba(11, 25, 36, 0.10) !important;
   border-radius: 20px !important;
-  color: #0c1924 !important;
+  color: #0b1924 !important;
+  box-shadow: none !important;
 }
 
-/* Fix inline white/pale text inside Porcelain chapters (#theory Lipinski, #quiz Leaderboard, #report Queue) */
-section#theory .card [style*="color:#fff"],
-section#theory .card [style*="color: #fff"],
-section#theory .card [style*="color:#ffffff"],
-section#theory .card [style*="color:var(--ink)"],
-section#quiz .card [style*="color:#fff"],
-section#quiz .card [style*="color: #fff"],
-section#quiz .card [style*="color:#ffffff"],
-section#quiz .card [style*="color:var(--ink)"],
-section#report .card [style*="color:#fff"],
-section#report .card [style*="color: #fff"],
-section#report .card [style*="color:#ffffff"],
-section#report .card [style*="color:var(--ink)"] {
-  color: #0c1924 !important;
+/* Force readable dark text everywhere inside light chapters */
+section#theory h1, section#theory h2, section#theory h3, section#theory h4, section#theory strong,
+section#properties h1, section#properties h2, section#properties h3, section#properties h4, section#properties strong,
+section#compare h1, section#compare h2, section#compare h3, section#compare h4, section#compare strong,
+section#quiz h1, section#quiz h2, section#quiz h3, section#quiz h4, section#quiz strong,
+section#report h1, section#report h2, section#report h3, section#report h4, section#report strong,
+section#theory .card [style*="color:#fff"], section#theory .card [style*="color:var(--ink)"],
+section#properties .card [style*="color:#fff"], section#properties .card [style*="color:var(--ink)"],
+section#quiz .card [style*="color:#fff"], section#quiz .card [style*="color:var(--ink)"],
+section#quiz #lbTotalCount, section#quiz #lbAvgScore, section#quiz #lbTopScore,
+section#report .card [style*="color:#fff"], section#report .card [style*="color:var(--ink)"],
+section#report #reportQueueList, section#report #reportQueueList strong, section#report #reportQueueList div {
+  color: #0b1924 !important;
 }
-section#theory .card strong,
-section#quiz .card strong,
-section#report .card strong,
-section#properties .card strong,
-section#compare .card strong {
-  color: #0b1824 !important;
+section#theory p, section#theory li, section#theory span,
+section#properties p, section#properties li,
+section#compare p,
+section#quiz p,
+section#report p, section#report label {
+  color: #365062 !important;
 }
-section#quiz .lb-stat-val,
-section#quiz #lbTotalCount,
-section#quiz #lbAvgScore,
-section#quiz #lbTopScore,
-section#report #reportQueueList,
-section#report #reportQueueList strong,
-section#report #reportQueueList span,
-section#report #reportQueueList div {
-  color: #0f2433 !important;
+section#properties .ro5-badge,
+section#properties .pass-badge {
+  background: rgba(16, 185, 129, 0.14) !important;
+  color: #047857 !important;
+  border: 1px solid rgba(16, 185, 129, 0.30) !important;
+  border-radius: 999px !important;
 }
-section#report [style*="background:rgba(15,23,42"],
-section#report [style*="background: rgba(15, 23, 42"] {
-  background: #eef5f9 !important;
-  border: 1px solid rgba(12, 25, 36, 0.12) !important;
+section#theory code, section#properties code, section#quiz code, section#report code {
+  background: rgba(13, 148, 136, 0.10) !important;
+  color: #0f766e !important;
+  padding: 2px 7px !important;
+  border-radius: 8px !important;
+}
+section#report pre, section#report pre code {
+  background: #07141d !important;
+  color: #7eeadf !important;
+}
+section#report pre { border-radius: 18px !important; }
+
+/* IR Spectrum Bar inside porcelain chapter */
+#irSpectrumBar {
+  background: #07141d !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(11, 25, 36, 0.16) !important;
+}
+
+/* Crisp Light Tables */
+section#properties table, section#compare table, section#quiz table {
   border-radius: 18px !important;
-  color: #0c1924 !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(11, 25, 36, 0.10) !important;
+  background: #ffffff !important;
 }
-section#report [style*="background:rgba(15,23,42"] label,
-section#report [style*="background:rgba(15,23,42"] span,
-section#report [style*="background:rgba(15,23,42"] div {
-  color: #243b4d !important;
+section#properties th, section#compare th, section#quiz th {
+  background: #e6f2f5 !important;
+  color: #0c3d4d !important;
+  font-family: var(--ed-mono) !important;
+  font-size: 10.5px !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  border-bottom: 1px solid rgba(11, 25, 36, 0.10) !important;
 }
-section#report .btn.primary,
-section#report .btn.primary span {
-  color: #ffffff !important;
+section#properties td, section#compare td, section#quiz td {
+  color: #162e3d !important;
+  border-bottom: 1px solid rgba(11, 25, 36, 0.07) !important;
 }
-section#report .queue-input-grid {
-  display: grid !important;
-  grid-template-columns: minmax(200px, 1.45fr) minmax(170px, 1fr) auto !important;
-  gap: 10px !important;
-  align-items: center !important;
-}
-@media (max-width: 780px) {
-  section#report .queue-input-grid {
-    grid-template-columns: 1fr !important;
-  }
-}
-section#report #customRepSmiles,
-section#report #customRepName {
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
+section#properties tr:hover td, section#compare tr:hover td {
+  background: rgba(20, 184, 166, 0.06) !important;
 }
 
-/* Inputs & selects inside Porcelain chapters */
+/* Light Inputs */
 section#theory input, section#theory select,
 section#properties input, section#properties select,
 section#compare input, section#compare select,
 section#quiz input, section#quiz select,
 section#report input, section#report select, section#report textarea {
   background: #ffffff !important;
-  color: #0c1924 !important;
-  border: 1px solid rgba(12, 25, 36, 0.16) !important;
+  color: #0b1924 !important;
+  border: 1px solid rgba(11, 25, 36, 0.16) !important;
   border-radius: 14px !important;
 }
 
-/* Crisp Editorial Tables inside Porcelain chapters */
-section#properties .prop-table,
-section#compare .prop-table,
-section#quiz .prop-table,
-section#report .prop-table,
-section#properties table,
-section#compare table,
-section#quiz table {
-  border-radius: 18px !important;
-  overflow: hidden !important;
-  border: 1px solid rgba(12, 25, 36, 0.10) !important;
-  background: #ffffff !important;
-}
-section#properties th,
-section#compare th,
-section#quiz th {
-  background: #e9f3f8 !important;
-  color: #0c3b52 !important;
-  font-family: var(--ed-mono) !important;
-  font-size: 10.5px !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
-  border-bottom: 1px solid rgba(12, 25, 36, 0.10) !important;
-}
-section#properties td,
-section#compare td,
-section#quiz td {
-  color: #162c3b !important;
-  border-bottom: 1px solid rgba(12, 25, 36, 0.07) !important;
-}
-section#properties tr:hover td,
-section#compare tr:hover td {
-  background: rgba(14, 165, 233, 0.06) !important;
-}
-
-/* Keep crisp contrast for inline light-colored codes/values on white cards */
-section#theory code,
-section#properties code,
-section#report code {
-  background: rgba(14, 165, 233, 0.10) !important;
-  color: #0369a1 !important;
-  padding: 2px 6px !important;
-  border-radius: 6px !important;
-}
-section#report pre,
-section#report pre code {
-  background: #07131f !important;
-  color: #7eeadf !important;
-}
-section#report pre {
-  border-radius: 18px !important;
-  padding: 18px !important;
-}
-
-/* Quiz options — crisp high-contrast 2x2 grid */
+/* Quiz Options — crisp 2x2 white cards */
 #quizOptions {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 12px !important;
   margin-top: 16px !important;
 }
-#quizOptions button,
-#quizOptions .quiz-opt,
-#quizOptions .quiz-option {
+#quizOptions button, #quizOptions .quiz-opt, #quizOptions .quiz-option {
   width: 100% !important;
   border-radius: 18px !important;
-  padding: 14px 18px !important;
+  padding: 15px 18px !important;
   margin: 0 !important;
   text-align: left !important;
-  border: 1px solid rgba(12, 25, 36, 0.14) !important;
-  background: #f5f9fc !important;
-  color: #0c1924 !important;
+  background: #f4f9fa !important;
+  color: #0b1924 !important;
+  border: 1px solid rgba(11, 25, 36, 0.13) !important;
   font-weight: 500 !important;
   line-height: 1.45 !important;
-  transition: border-color 0.2s, background 0.2s, transform 0.15s !important;
 }
-#quizOptions button span,
-#quizOptions .quiz-opt span,
-#quizOptions .quiz-option span {
-  color: inherit !important;
-}
-#quizOptions button:hover,
-#quizOptions .quiz-opt:hover {
+#quizOptions button span { color: inherit !important; }
+#quizOptions button:hover {
   border-color: #0d9488 !important;
   background: rgba(20, 184, 166, 0.12) !important;
-  transform: translateY(-1px) !important;
 }
 
-/* Report input widths */
-#customRepName { min-width: 200px !important; flex: 1 1 200px !important; }
-#customRepSmiles { min-width: 220px !important; flex: 1 1 220px !important; }
+/* Report Queue Input Grid (zero overlap!) */
+section#report .queue-input-grid {
+  display: grid !important;
+  grid-template-columns: minmax(200px, 1.45fr) minmax(170px, 1fr) auto !important;
+  gap: 10px !important;
+  align-items: center !important;
+}
+section#report #customRepSmiles,
+section#report #customRepName { width: 100% !important; min-width: 0 !important; }
 
-/* ==========================================================================
-   DEEP MOLECULAR OBSIDIAN CHAPTERS (#lab & #reactions)
-   Mirrors AgriSense's dramatic dark specimen showcase!
-   ========================================================================== */
-section#lab,
-section#reactions {
-  background:
-    radial-gradient(circle at 20% 25%, rgba(20, 184, 166, 0.16), transparent 46%),
-    radial-gradient(circle at 82% 72%, rgba(14, 165, 233, 0.15), transparent 46%),
-    linear-gradient(180deg, #06101a 0%, #050b12 100%) !important;
-  color: var(--ed-ink-light) !important;
-}
-section#lab .sechead .kicker,
-section#reactions .sechead .kicker {
-  color: #5eead4 !important;
-}
-section#lab h2, section#reactions h2 {
-  color: #f2f9fd !important;
-}
+/* Dark Obsidian Specimen Chapters (#lab & #reactions) */
 section#lab .card,
 section#reactions .card,
 section#lab .viewer-box,
 section#lab .mol-2d-canvas {
-  background: rgba(8, 20, 32, 0.78) !important;
-  border: 1px solid rgba(148, 210, 232, 0.18) !important;
-  border-radius: var(--ed-radius) !important;
-  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.42) !important;
-  backdrop-filter: blur(18px) !important;
+  background: rgba(8, 22, 32, 0.80) !important;
+  border: 1px solid rgba(94, 234, 212, 0.18) !important;
+  border-radius: 28px !important;
+  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.40) !important;
+  color: #eef6f8 !important;
 }
-section#reactions .rxn-card {
-  background: rgba(255, 255, 255, 0.04) !important;
-  border: 1px solid rgba(148, 210, 232, 0.18) !important;
-  border-radius: 22px !important;
-}
-section#lab input[type="text"],
-section#lab select,
-section#reactions select {
-  background: rgba(4, 10, 16, 0.85) !important;
-  color: #eef6fb !important;
-  border: 1px solid rgba(148, 210, 232, 0.24) !important;
+section#lab input[type="text"], section#lab select, section#reactions select {
+  background: rgba(4, 11, 17, 0.88) !important;
+  color: #eef6f8 !important;
+  border: 1px solid rgba(94, 234, 212, 0.24) !important;
   border-radius: 14px !important;
 }
-
-/* Bond Metric Strip — clean 6-col (3x2 tablet, 2x3 mobile) */
 #bondMetricGrid {
   display: grid !important;
   grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
@@ -761,24 +651,14 @@ section#reactions select {
 }
 #bondMetricGrid .bond-metric-card {
   background: rgba(255, 255, 255, 0.05) !important;
-  border: 1px solid rgba(148, 210, 232, 0.18) !important;
+  border: 1px solid rgba(94, 234, 212, 0.18) !important;
   border-radius: 20px !important;
   padding: 14px !important;
-  opacity: 1 !important;
-  transform: none !important;
   min-width: 0 !important;
 }
+#bondMetricGrid strong { color: #5eead4 !important; font-family: var(--ed-mono) !important; }
 
-/* JSME full-width box */
-#jsme_container,
-#jsmeContainer {
-  width: 100% !important;
-  min-width: 100% !important;
-  border-radius: 18px !important;
-  overflow: hidden !important;
-}
-
-/* Universal pill buttons */
+/* Universal Pill Buttons (zero purple/harsh blue) */
 .btn {
   border-radius: 999px !important;
   padding: 10px 18px !important;
@@ -786,78 +666,66 @@ section#reactions select {
   font-weight: 600 !important;
   transition: transform 0.18s ease, filter 0.18s ease !important;
 }
-.btn.primary {
+.btn.primary, .btn.primary span {
   background: linear-gradient(135deg, #0d9488, #0ea5e9) !important;
   border-color: transparent !important;
   color: #ffffff !important;
-  box-shadow: 0 10px 26px rgba(14, 165, 233, 0.28) !important;
+  box-shadow: 0 10px 24px rgba(13, 148, 136, 0.28) !important;
 }
-.btn.primary:hover {
-  transform: translateY(-1px) !important;
-  filter: brightness(1.06) !important;
-}
-.btn.secondary {
-  border-radius: 999px !important;
-}
+.btn.primary span { background: transparent !important; box-shadow: none !important; }
+.btn.primary:hover { transform: translateY(-1px) !important; filter: brightness(1.06) !important; }
+
 section#theory .btn:not(.primary),
 section#properties .btn:not(.primary),
 section#compare .btn:not(.primary),
 section#quiz .btn:not(.primary),
 section#report .btn:not(.primary) {
   background: #ffffff !important;
-  color: #0c1924 !important;
-  border: 1px solid rgba(12, 25, 36, 0.16) !important;
+  color: #0b1924 !important;
+  border: 1px solid rgba(11, 25, 36, 0.16) !important;
 }
-section#theory .btn:not(.primary):hover,
-section#properties .btn:not(.primary):hover,
-section#compare .btn:not(.primary):hover,
-section#quiz .btn:not(.primary):hover,
-section#report .btn:not(.primary):hover {
-  border-color: #0d9488 !important;
-  background: rgba(20, 184, 166, 0.08) !important;
+section#theory .btn:not(.primary) span,
+section#properties .btn:not(.primary) span,
+section#compare .btn:not(.primary) span,
+section#quiz .btn:not(.primary) span,
+section#report .btn:not(.primary) span {
+  color: #0b1924 !important;
 }
 
 .preset-chip, .v-pill, .mode-tab-btn { border-radius: 999px !important; }
-.mode-tab-btn.active, .v-pill.active {
+.mode-tab-btn.active, .v-pill.active, .preset-chip.active {
   background: linear-gradient(135deg, #0d9488, #0ea5e9) !important;
   border-color: transparent !important;
-  color: #fff !important;
+  color: #ffffff !important;
 }
 
-/* Telemetry strip */
-.telemetry-strip {
-  display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  gap: 14px !important;
-  padding: 20px !important;
-  margin-top: 22px !important;
+/* Clean JSME Container */
+#jsme_container, #jsmeContainer {
+  width: 100% !important; min-width: 100% !important;
+  border-radius: 18px !important; overflow: hidden !important;
 }
 
-/* Clean Obsidian Editorial Footer */
+/* Editorial Footer */
 footer {
-  background: #050b12 !important;
-  border-top: 1px solid rgba(148, 210, 232, 0.14) !important;
-  color: #98b4c7 !important;
+  background: #061118 !important;
+  border-top: 1px solid rgba(94, 234, 212, 0.16) !important;
+  color: #9cb8c7 !important;
 }
 
 /* Responsive */
 @media (max-width: 1024px) {
   #bondMetricGrid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-  .telemetry-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .ed-hero-lower .telemetry-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
 @media (max-width: 820px) {
   .ed-hero-stage { height: auto !important; min-height: 780px !important; }
-  .ed-hero-bottom {
-    grid-template-columns: 1fr !important;
-    padding-top: 240px !important;
-  }
+  .ed-hero-bottom { grid-template-columns: 1fr !important; padding-top: 240px !important; }
   .ed-hero-scroll-btn { order: 3; justify-self: center; }
-  main section .wrap { padding-right: 20px !important; }
+  section#report .queue-input-grid { grid-template-columns: 1fr !important; }
+  main section .wrap { padding: 0 20px !important; }
 }
 @media (max-width: 680px) {
   .ed-hero-stage { padding: 92px 16px 24px !important; }
-  #bondMetricGrid,
-  #quizOptions,
-  .telemetry-strip { grid-template-columns: 1fr !important; }
+  #bondMetricGrid, #quizOptions, .ed-hero-lower .telemetry-strip { grid-template-columns: 1fr !important; }
   .puture-dots { display: none !important; }
 }
