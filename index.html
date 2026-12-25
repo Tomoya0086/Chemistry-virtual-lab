@@ -2169,7 +2169,7 @@ footer {
   color: var(--acc);
 }
 </style>
-<link rel="stylesheet" href="assets/editorial-theme.css?v=6">
+<link rel="stylesheet" href="assets/editorial-theme.css?v=7">
 </head>
 <body>
 
@@ -4769,6 +4769,43 @@ function onSelectReaction(){
 function renderReactionMiniSvg(containerId, smiles){
   var el = document.getElementById(containerId);
   if(!el) return;
+  // 1. Try SmilesDrawer (publication-grade 2D SVG/Canvas directly from SMILES)
+  if(window.SmilesDrawer && smiles){
+    try {
+      var canvas = document.createElement('canvas');
+      canvas.width = 210;
+      canvas.height = 100;
+      canvas.style.maxWidth = '100%';
+      canvas.style.height = '96px';
+      el.innerHTML = '';
+      el.appendChild(canvas);
+      var drawer = new window.SmilesDrawer.Drawer({
+        width: 210,
+        height: 100,
+        padding: 10,
+        bondThickness: 1.5,
+        bondLength: 16,
+        fontSizeLarge: 11,
+        fontSizeSmall: 7,
+        compactDrawing: false,
+        themes: {
+          dark: {
+            C: '#d9edf5', O: '#fb7185', N: '#38bdf8', F: '#5eead4',
+            CL: '#34d399', BR: '#fbbf24', I: '#f472b6', P: '#fb923c',
+            S: '#fde047', B: '#94a3b8', SI: '#94a3b8', H: '#cbd5e1',
+            BACKGROUND: 'transparent'
+          }
+        }
+      });
+      window.SmilesDrawer.parse(smiles, function(tree){
+        drawer.draw(tree, canvas, 'dark', false);
+      }, function(){
+        el.innerHTML = '<div style="font-family:var(--mono);color:var(--dim);font-size:12px">' + escapeHtml(smiles) + '</div>';
+      });
+      return;
+    } catch(e){}
+  }
+  // 2. Fallback: RDKit.js if present
   if(window.RDKit && window.RDKit.get_mol){
     try {
       var mol = window.RDKit.get_mol(smiles);
@@ -4780,6 +4817,7 @@ function renderReactionMiniSvg(containerId, smiles){
       }
     } catch(e){}
   }
+  // 3. Safe text fallback
   el.innerHTML = '<div style="font-family:var(--mono);color:var(--dim);font-size:12px">' + escapeHtml(smiles) + '</div>';
 }
 
@@ -7685,6 +7723,48 @@ window.addEventListener('DOMContentLoaded', function(){
   }
   setTimeout(function(){ analyzeMolecule(); }, 350);
 });
+</script>
+<!-- Smooth Editorial Scroll (Lenis) & Publication 2D Structures (SmilesDrawer) -->
+<script src="https://unpkg.com/smiles-drawer@2.1.7/dist/smiles-drawer.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+(function(){
+  // 1. Adaptive Navbar: Frosted White over Porcelain Hero -> Frosted Dark in Obsidian-Teal World
+  var hdr = document.getElementById('mainHeader');
+  var hero = document.querySelector('.ed-hero-stage');
+  function syncNavTheme(){
+    if(!hdr) return;
+    var isLightMode = document.documentElement.getAttribute('data-theme') === 'light';
+    var threshold = hero ? (hero.offsetHeight * 0.72) : 480;
+    var inDarkWorld = !isLightMode && window.scrollY > threshold;
+    hdr.classList.toggle('nav-dark', inDarkWorld);
+  }
+  window.addEventListener('scroll', syncNavTheme, { passive: true });
+  window.addEventListener('resize', syncNavTheme);
+  var themeBtn = document.getElementById('themeToggleBtn');
+  if(themeBtn) themeBtn.addEventListener('click', function(){ setTimeout(syncNavTheme, 50); });
+  syncNavTheme();
+
+  // 2. Lenis Smooth Scrolling (respects prefers-reduced-motion & skips 3Dmol WebGL canvas)
+  if(window.Lenis && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    var lenis = new window.Lenis({
+      lerp: 0.09,
+      smoothWheel: true,
+      prevent: function(node){
+        return !!(node && (node.closest('#viewer3D') || node.closest('#jsme_container') || node.closest('.mobile-drawer')));
+      }
+    });
+    function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+  }
+
+  // 3. Re-render active reaction 2D structures once SmilesDrawer is ready
+  setTimeout(function(){
+    if(window.SmilesDrawer && typeof onSelectReaction === 'function'){
+      try { onSelectReaction(); } catch(e){}
+    }
+  }, 900);
+})();
 </script>
 </body>
 </html>

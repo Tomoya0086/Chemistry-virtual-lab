@@ -1,48 +1,77 @@
 /* ==========================================================================
-   CHEMLAB — AGRISENSE-INSPIRED EDITORIAL CHEMISTRY THEME (v4 — ZERO PURPLE)
-   Loaded AFTER inline <style> so every single chapter matches Page 1.
-   Palette: Porcelain White (#F2F7F9) • Mint-Teal (#0D9488 / #14B8A6 / #2DD4BF)
-            Deep Slate-Obsidian (#08151D) • Soft Cyan (#0EA5E9 / #0284C7)
+   CHEMLAB — A2 TRUE AGRISENSE CONTINUOUS FLOW THEME (v7)
+   ONE seamless journey:
+     Porcelain White Hero (#F3F7FA) → Glossy Obsidian Horizon
+     → ONE unified Deep Obsidian-Teal Atmospheric World (Chapters 02–08 + Footer)
+   Zero alternating white/black stripes • Zero purple • Zero legacy CSS conflicts
    ========================================================================== */
 
 :root {
-  --bg: #f2f7f9 !important;
-  --bg-deep: #e8f1f5 !important;
-  --panel: rgba(255, 255, 255, 0.88) !important;
-  --panel-hover: rgba(255, 255, 255, 0.96) !important;
-  --border: rgba(11, 25, 36, 0.09) !important;
-  --border-glow: rgba(13, 148, 136, 0.35) !important;
-  --ink: #0b1924 !important;
-  --mut: #3c5567 !important;
-  --dim: #5d7688 !important;
-  --acc: #0d9488 !important;
-  --acc-glow: rgba(13, 148, 136, 0.22) !important;
-  --acc2: #14b8a6 !important;
-  --acc2-glow: rgba(20, 184, 166, 0.22) !important;
-  --acc3: #0284c7 !important;
-  --blue: #0284c7 !important;
+  /* Single Unified Palette (Dark Obsidian-Teal World) */
+  --bg: #050c12 !important;
+  --bg-deep: #04090e !important;
+  --surface: rgba(10, 23, 33, 0.72) !important;
+  --surface-strong: rgba(8, 19, 28, 0.84) !important;
+  --surface-soft: rgba(255, 255, 255, 0.045) !important;
+  --border: rgba(148, 210, 232, 0.14) !important;
+  --border-accent: rgba(45, 212, 191, 0.32) !important;
+  --border-glow: rgba(45, 212, 191, 0.38) !important;
+  --panel: rgba(10, 23, 33, 0.72) !important;
+  --panel-hover: rgba(14, 30, 42, 0.86) !important;
+
+  /* Typography Ink */
+  --ink: #eef6fa !important;
+  --mut: #9db8c8 !important;
+  --dim: #7999ab !important;
+
+  /* Chemistry Accent (Teal / Mint / Soft Cyan — ZERO Purple) */
+  --acc: #14b8a6 !important;
+  --acc-glow: rgba(20, 184, 166, 0.28) !important;
+  --acc2: #2dd4bf !important;
+  --acc2-glow: rgba(45, 212, 191, 0.26) !important;
+  --acc3: #38bdf8 !important;
+  --blue: #0ea5e9 !important;
   --blue-fill: #0d9488 !important;
   --blue-700: #0f766e !important;
-  --blue-300: #5eead4 !important;
-  --warn: #d97706 !important;
-  --bad: #e11d48 !important;
+  --blue-300: #7dd3fc !important;
+  --warn: #f59e0b !important;
+  --bad: #f43f5e !important;
+
+  /* Geometry & Fonts */
   --r: 22px !important;
   --r-btn: 999px !important;
-  --font-main: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif !important;
   --ed-serif: 'Playfair Display', Georgia, serif;
-  --ed-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ed-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --ed-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-main: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif !important;
 }
 
-/* Override global background & disable distracting neon/violet canvas */
+/* Light Mode Toggle Support (if user clicks DARK/LIGHT button) */
+[data-theme="light"] {
+  --bg: #f1f6f9 !important;
+  --bg-deep: #e8f1f6 !important;
+  --surface: rgba(255, 255, 255, 0.88) !important;
+  --surface-strong: rgba(255, 255, 255, 0.94) !important;
+  --surface-soft: rgba(11, 25, 36, 0.04) !important;
+  --border: rgba(11, 25, 36, 0.10) !important;
+  --panel: rgba(255, 255, 255, 0.88) !important;
+  --ink: #0b1924 !important;
+  --mut: #3c5668 !important;
+  --dim: #5d778a !important;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
 html, body {
-  background: #f2f7f9 !important;
-  color: #0b1924 !important;
-  font-family: var(--font-main) !important;
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+  font-family: var(--ed-sans) !important;
   overflow-x: hidden !important;
+  -webkit-font-smoothing: antialiased;
 }
-#spaceStage.space-stage {
-  display: none !important;
-}
+
+/* Disable distracting legacy wireframe canvas, laser bar, magnetic cursor & overlapping HUD pill */
+#spaceStage.space-stage,
 #scrollLaser,
 #putureCursor,
 .puture-cursor,
@@ -53,69 +82,88 @@ html, body {
   pointer-events: none !important;
 }
 
-/* Kill ALL purple/violet remnants everywhere */
-.tele-pulse-dot.purple,
-.tele-pulse-dot {
-  background: #14b8a6 !important;
-  box-shadow: 0 0 8px rgba(20, 184, 166, 0.55) !important;
+/* Smooth Ambient Teal Atmosphere Across the Entire Lower World */
+main {
+  position: relative;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse 65% 32% at 15% 18%, rgba(20, 184, 166, 0.11), transparent 65%),
+    radial-gradient(ellipse 60% 30% at 85% 38%, rgba(14, 165, 233, 0.09), transparent 65%),
+    radial-gradient(ellipse 65% 32% at 20% 62%, rgba(20, 184, 166, 0.10), transparent 65%),
+    radial-gradient(ellipse 60% 28% at 82% 84%, rgba(14, 165, 233, 0.09), transparent 65%),
+    linear-gradient(180deg, #050c12 0%, #07131c 45%, #050d14 100%) !important;
 }
-.bento-badge.purple,
-.bento-badge {
-  color: #0f766e !important;
-  background: rgba(20, 184, 166, 0.12) !important;
-  border-color: rgba(20, 184, 166, 0.25) !important;
-}
-.gauge-fill.purple,
-.gauge-fill {
-  background: linear-gradient(90deg, #14b8a6, #0ea5e9) !important;
-  box-shadow: none !important;
-}
-.gauge-fill.danger {
-  background: linear-gradient(90deg, #f43f5e, #fb7185) !important;
+[data-theme="light"] main {
+  background:
+    radial-gradient(ellipse 65% 35% at 15% 20%, rgba(20, 184, 166, 0.09), transparent 65%),
+    radial-gradient(ellipse 60% 30% at 85% 65%, rgba(14, 165, 233, 0.08), transparent 65%),
+    #f1f6f9 !important;
 }
 
-/* Clean Scrollbar */
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: #e8f1f5 !important; }
-::-webkit-scrollbar-thumb { background: rgba(13, 148, 136, 0.42) !important; border-radius: 999px; }
-::-webkit-scrollbar-thumb:hover { background: #0d9488 !important; }
+/* Make every inner section transparent so the background flows CONTINUOUSLY (no white/black stripes!) */
+main section:not(#home) {
+  position: relative !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 92px 0 !important;
+}
+main section .wrap {
+  max-width: 1240px !important;
+  margin: 0 auto !important;
+  padding: 0 52px 0 28px !important;
+}
 
-/* Never leave GSAP reveal items faded */
+/* Never leave GSAP reveal items dimmed mid-scroll */
 section .card,
 section .bond-metric-card,
 section .prop-table tr,
 section .prop-table td,
-section .ro5-card,
+section .gauge-card,
+section .ro5-criterion,
 section .tele-item,
 section .bento-card {
   opacity: 1 !important;
 }
 
+/* Clean Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #050c12 !important; }
+::-webkit-scrollbar-thumb { background: rgba(45, 212, 191, 0.32) !important; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #14b8a6 !important; }
+
+/* Zero purple/violet accent dots/badges/gauges */
+.tele-pulse-dot.purple,
+.tele-pulse-dot { background: #2dd4bf !important; box-shadow: 0 0 8px rgba(45, 212, 191, 0.55) !important; }
+.bento-badge.purple,
+.bento-badge { color: #5eead4 !important; background: rgba(20, 184, 166, 0.12) !important; border: 1px solid rgba(45, 212, 191, 0.24) !important; border-radius: 999px !important; }
+.gauge-fill.purple,
+.gauge-fill { background: linear-gradient(90deg, #14b8a6, #0ea5e9) !important; box-shadow: none !important; }
+.gauge-fill.danger { background: linear-gradient(90deg, #f43f5e, #fb7185) !important; }
+.crit-num { color: #5eead4 !important; }
+
 /* ==========================================================================
-   TOP INSTITUTIONAL BAR (Soft Porcelain — high contrast)
+   TOP INSTITUTIONAL BAR (Minimal Porcelain Strip above Hero)
    ========================================================================== */
 .inst-bar {
   position: relative;
   z-index: 50;
-  background: rgba(242, 247, 249, 0.96) !important;
+  background: #f3f7fa !important;
   border-bottom: 1px solid rgba(11, 25, 36, 0.08) !important;
   padding: 6px 18px !important;
   font-size: 11px !important;
 }
-.inst-bar, .inst-bar div, .inst-bar span, .inst-bar .inst-tag {
-  color: #3d5668 !important;
-}
+.inst-bar, .inst-bar div, .inst-bar span, .inst-bar .inst-tag { color: #3c5668 !important; }
 .inst-bar strong { color: #0b1924 !important; }
 .inst-bar .status-badge {
-  background: rgba(20, 184, 166, 0.12) !important;
+  background: rgba(13, 148, 136, 0.10) !important;
   color: #0f766e !important;
-  border: 1px solid rgba(20, 184, 166, 0.28) !important;
+  border: 1px solid rgba(13, 148, 136, 0.26) !important;
   border-radius: 999px !important;
   padding: 2px 9px !important;
 }
 
 /* ==========================================================================
-   FLOATING FROSTED PILL NAVBAR (AgriSense Signature Header)
+   FLOATING FROSTED PILL NAVBAR (Auto-adapts Light over Hero → Dark when Scrolled)
    ========================================================================== */
 header.floating-header {
   position: fixed !important;
@@ -143,67 +191,71 @@ header.floating-header.scrolled { top: 12px !important; }
   backdrop-filter: blur(18px) !important;
   -webkit-backdrop-filter: blur(18px) !important;
   border: 1px solid rgba(11, 25, 36, 0.09) !important;
-  box-shadow: 0 10px 34px rgba(7, 21, 33, 0.10) !important;
+  box-shadow: 0 10px 34px rgba(7, 21, 33, 0.12) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
   gap: 8px !important;
   overflow: visible !important;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease !important;
 }
+header.floating-header.nav-dark .nav-island-bar {
+  background: rgba(7, 17, 26, 0.78) !important;
+  border-color: rgba(148, 210, 232, 0.18) !important;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.40) !important;
+}
+
 .brand-icon-wrap {
   width: 32px !important; height: 32px !important;
   border-radius: 999px !important;
   background: linear-gradient(135deg, #14b8a6, #0ea5e9) !important;
-  color: #fff !important;
-  border: 0 !important;
-  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.32) !important;
+  color: #fff !important; border: 0 !important;
+  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.34) !important;
   flex-shrink: 0 !important;
 }
 .brand-text h1 {
-  font-family: var(--ed-serif) !important;
-  font-size: 15px !important;
-  font-weight: 700 !important;
-  color: #0b1924 !important;
-  white-space: nowrap !important;
+  font-family: var(--ed-serif) !important; font-size: 15px !important; font-weight: 700 !important;
+  color: #0b1924 !important; white-space: nowrap !important; transition: color 0.3s ease !important;
 }
 .brand-text span {
-  font-family: var(--ed-mono) !important;
-  font-size: 8.5px !important;
-  letter-spacing: 0.12em !important;
-  color: #0f766e !important;
-  white-space: nowrap !important;
+  font-family: var(--ed-mono) !important; font-size: 8.5px !important; letter-spacing: 0.12em !important;
+  color: #0f766e !important; white-space: nowrap !important; transition: color 0.3s ease !important;
 }
-.nav-pill-track {
-  background: transparent !important;
-  border: 0 !important;
-  gap: 2px !important;
-}
+header.floating-header.nav-dark .brand-text h1 { color: #f2f8fb !important; }
+header.floating-header.nav-dark .brand-text span { color: #5eead4 !important; }
+
+.nav-pill-track { background: transparent !important; border: 0 !important; gap: 2px !important; }
 .nav-sliding-pill {
   background: rgba(20, 184, 166, 0.14) !important;
-  border: 1px solid rgba(20, 184, 166, 0.30) !important;
+  border: 1px solid rgba(45, 212, 191, 0.30) !important;
   border-radius: 999px !important;
 }
 .nav-link-item {
-  border-radius: 999px !important;
-  padding: 6px 9px !important;
-  font-size: 11.5px !important;
-  font-weight: 600 !important;
-  color: #354e60 !important;
-  white-space: nowrap !important;
+  border-radius: 999px !important; padding: 6px 10px !important;
+  font-size: 11.5px !important; font-weight: 600 !important;
+  color: #354e60 !important; white-space: nowrap !important;
+  transition: color 0.25s ease !important;
 }
 .nav-link-item .nav-num { display: none !important; }
 .nav-link-item.active, .nav-link-item:hover { color: #0f766e !important; }
+header.floating-header.nav-dark .nav-link-item { color: #b7d0de !important; }
+header.floating-header.nav-dark .nav-link-item.active,
+header.floating-header.nav-dark .nav-link-item:hover { color: #5eead4 !important; }
+
 .ctrl-btn {
-  border-radius: 999px !important;
-  padding: 6px 10px !important;
-  font-size: 10.5px !important;
-  font-family: var(--ed-mono) !important;
-  background: rgba(11, 25, 36, 0.05) !important;
+  border-radius: 999px !important; padding: 6px 11px !important;
+  font-size: 10.5px !important; font-family: var(--ed-mono) !important;
+  background: rgba(11, 25, 36, 0.06) !important;
   border: 1px solid rgba(11, 25, 36, 0.12) !important;
-  color: #0b1924 !important;
-  white-space: nowrap !important;
+  color: #0b1924 !important; white-space: nowrap !important;
+  transition: background 0.25s, color 0.25s, border-color 0.25s !important;
 }
-.nav-island-progress { left: 24px !important; right: 24px !important; border-radius: 999px !important; }
+header.floating-header.nav-dark .ctrl-btn {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border-color: rgba(148, 210, 232, 0.20) !important;
+  color: #eaf5fa !important;
+}
+.nav-island-progress { left: 26px !important; right: 26px !important; border-radius: 999px !important; }
 .nav-island-progress-bar { background: linear-gradient(90deg, #14b8a6, #0ea5e9) !important; }
 
 @media (max-width: 1180px) {
@@ -212,39 +264,39 @@ header.floating-header.scrolled { top: 12px !important; }
 }
 @media (max-width: 1040px) {
   .nav-pill-track { display: none !important; }
-  .menu-toggle { display: inline-flex !important; border-radius: 999px !important; color: #0b1924 !important; }
+  .menu-toggle { display: inline-flex !important; border-radius: 999px !important; color: inherit !important; }
 }
 
-/* Right-Side Progress Dots (Clean AgriSense Rail) */
+/* Right-Side Progress Dots (Refined Glass Rail) */
 .puture-dots {
   right: 16px !important;
   gap: 10px !important;
-  background: rgba(255, 255, 255, 0.72) !important;
+  background: rgba(7, 17, 26, 0.56) !important;
   backdrop-filter: blur(12px) !important;
   padding: 12px 6px !important;
   border-radius: 999px !important;
-  border: 1px solid rgba(11, 25, 36, 0.10) !important;
-  box-shadow: 0 8px 24px rgba(7, 21, 33, 0.08) !important;
+  border: 1px solid rgba(148, 210, 232, 0.18) !important;
 }
 .puture-dots .p-dot {
   width: 6px !important; height: 6px !important;
   border-radius: 999px !important;
-  background: rgba(11, 25, 36, 0.25) !important;
+  background: rgba(255, 255, 255, 0.38) !important;
   border: 0 !important;
+  transition: height 0.25s ease, background 0.25s ease !important;
 }
 .puture-dots .p-dot.active {
-  height: 20px !important;
-  background: #0d9488 !important;
-  box-shadow: 0 0 8px rgba(13, 148, 136, 0.45) !important;
+  height: 22px !important;
+  background: #2dd4bf !important;
+  box-shadow: 0 0 10px rgba(45, 212, 191, 0.65) !important;
 }
 
 /* ==========================================================================
-   CHAPTER 01 — EDITORIAL PORCELAIN → OBSIDIAN HERO
+   CHAPTER 01 — PORCELAIN HERO → ONE SMOOTH TRANSITION INTO OBSIDIAN WORLD
    ========================================================================== */
 section#home.hero {
   position: relative !important;
   padding: 0 !important;
-  background: #050d13 !important;
+  background: transparent !important;
   overflow: hidden !important;
 }
 section#home .hero-glow-mesh { display: none !important; }
@@ -258,9 +310,9 @@ section#home .hero-glow-mesh { display: none !important; }
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 86px 28px 26px;
+  padding: 86px 28px 28px;
   overflow: hidden;
-  background: linear-gradient(180deg, #f3f7fa 0%, #eff5f8 86%, #050d13 86.2%, #050d13 100%);
+  background: linear-gradient(180deg, #f3f7fa 0%, #eff5f8 86%, #050c12 86.2%, #050c12 100%);
 }
 .ed-hero-art {
   position: absolute;
@@ -278,8 +330,8 @@ section#home .hero-glow-mesh { display: none !important; }
   mask-image: linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%);
 }
 .ed-hero-scrim {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 80px;
-  background: linear-gradient(180deg, transparent 0%, rgba(5, 13, 19, 0.72) 72%, #050d13 100%);
+  position: absolute; left: 0; right: 0; bottom: 0; height: 96px;
+  background: linear-gradient(180deg, transparent 0%, rgba(5, 12, 18, 0.80) 70%, #050c12 100%);
   pointer-events: none; z-index: 1;
 }
 .ed-hero-title-wrap { position: relative; z-index: 2; text-align: center; }
@@ -295,10 +347,8 @@ section#home .hero-glow-mesh { display: none !important; }
 .ed-hero-kicker {
   margin-top: 6px;
   font-family: var(--ed-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
   color: #0f766e;
 }
 .ed-hero-bottom {
@@ -330,10 +380,9 @@ section#home .hero-glow-mesh { display: none !important; }
   justify-self: center;
   display: inline-flex; align-items: center; gap: 8px;
   padding: 8px 16px; border-radius: 999px;
-  background: rgba(5, 13, 19, 0.78);
-  border: 1px solid rgba(45, 212, 191, 0.28);
-  color: #e6f7f5;
-  backdrop-filter: blur(12px);
+  background: rgba(5, 12, 18, 0.80);
+  border: 1px solid rgba(45, 212, 191, 0.30);
+  color: #e6f7f5; backdrop-filter: blur(12px);
   font-family: var(--ed-mono); font-size: 0.64rem;
   letter-spacing: 0.15em; text-transform: uppercase;
   text-decoration: none; white-space: nowrap;
@@ -355,72 +404,37 @@ section#home .hero-glow-mesh { display: none !important; }
 }
 .ed-live-cta:hover { background: #0f766e; }
 
-/* Dark Obsidian Lower Overview (Split-feeling transition card) */
+/* Lower Overview — seamless start of the unified obsidian-teal world */
 .ed-hero-lower {
-  background:
-    radial-gradient(circle at 18% 25%, rgba(20, 184, 166, 0.14), transparent 46%),
-    linear-gradient(180deg, #050d13 0%, #091720 100%);
-  color: #edf6f8;
-  padding: 58px 0 68px;
+  position: relative;
+  padding: 68px 0 48px;
+  background: transparent;
 }
 .ed-hero-lower .hero-badge-row .badge {
   border-radius: 999px !important;
-  background: rgba(20, 184, 166, 0.14) !important;
-  border: 1px solid rgba(45, 212, 191, 0.30) !important;
+  background: rgba(20, 184, 166, 0.12) !important;
+  border: 1px solid rgba(45, 212, 191, 0.28) !important;
   color: #99f6e4 !important;
 }
 .ed-hero-lower h1.ed-sub-h1 {
   font-family: var(--ed-serif) !important;
-  font-size: clamp(2rem, 3.8vw, 3rem) !important;
+  font-size: clamp(2rem, 3.8vw, 3.1rem) !important;
   line-height: 1.08 !important;
-  color: #f3faf9 !important;
+  color: #f3fafc !important;
   margin: 14px 0 12px !important;
 }
-.ed-hero-lower p { color: #a1bcc9 !important; }
-.ed-hero-lower #motdCard {
-  background: rgba(9, 25, 34, 0.85) !important;
-  border: 1px solid rgba(45, 212, 191, 0.24) !important;
-  border-radius: 28px !important;
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.36) !important;
-}
-.ed-hero-lower #motdCard h3 { color: #ffffff !important; }
-.ed-hero-lower #motdCard p { color: #b2cbd7 !important; }
-.ed-hero-lower .telemetry-strip {
-  display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  gap: 14px !important;
-  background: rgba(255, 255, 255, 0.04) !important;
-  border: 1px solid rgba(255, 255, 255, 0.10) !important;
-  border-radius: 26px !important;
-  padding: 20px !important;
-  margin-top: 22px !important;
-}
-.ed-hero-lower .tele-val { color: #5eead4 !important; font-family: var(--ed-mono) !important; }
-.ed-hero-lower .tele-lbl { color: #9db8c5 !important; }
-.ed-hero-lower .tele-sub { color: #7fa0b0 !important; }
+.ed-hero-lower p { color: var(--mut) !important; }
 
 /* ==========================================================================
-   UNIVERSAL SECTION SPACING & EDITORIAL TYPOGRAPHY (ALL CHAPTERS)
+   UNIVERSAL EDITORIAL TYPOGRAPHY & SINGLE COHESIVE GLASS CARD SYSTEM
+   (Chapters 02–08 — ZERO alternating white/black stripes!)
    ========================================================================== */
-main section {
-  position: relative !important;
-  z-index: 2 !important;
-  padding: 88px 0 !important;
-  border: 0 !important;
-}
-main section .wrap {
-  max-width: 1240px !important;
-  margin: 0 auto !important;
-  padding: 0 48px 0 24px !important;
-}
 .sechead { margin-bottom: 34px !important; }
 .sechead .kicker {
   font-family: var(--ed-mono) !important;
-  font-size: 0.7rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.2em !important;
-  text-transform: uppercase !important;
-  color: #0d9488 !important;
+  font-size: 0.7rem !important; font-weight: 700 !important;
+  letter-spacing: 0.2em !important; text-transform: uppercase !important;
+  color: #5eead4 !important;
 }
 .sechead h2 {
   font-family: var(--ed-serif) !important;
@@ -428,311 +442,181 @@ main section .wrap {
   font-size: clamp(2rem, 3.6vw, 3rem) !important;
   line-height: 1.08 !important;
   letter-spacing: -0.02em !important;
-  color: #0b1924 !important;
+  color: var(--ink) !important;
 }
-.sechead p {
-  color: #466072 !important;
-  font-size: 0.98rem !important;
-  max-width: 720px !important;
+.sechead p { color: var(--mut) !important; font-size: 0.98rem !important; max-width: 720px !important; }
+
+/* One Glass Card Recipe Everywhere */
+.card,
+.ro5-dashboard,
+.viewer-box,
+.mol-2d-canvas,
+.telemetry-strip,
+#motdCard {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 28px !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.34) !important;
+  color: var(--ink) !important;
+}
+[data-theme="light"] .card,
+[data-theme="light"] .ro5-dashboard,
+[data-theme="light"] .viewer-box,
+[data-theme="light"] .mol-2d-canvas,
+[data-theme="light"] .telemetry-strip {
+  box-shadow: 0 18px 46px rgba(7, 21, 33, 0.08) !important;
 }
 
-/* ==========================================================================
-   EVERY INNER CHAPTER — UNIFIED AGRISENSE PORCELAIN + MINT-TEAL GLASS STYLE
-   ========================================================================== */
-section#theory,
-section#properties,
-section#compare,
-section#quiz,
-section#report {
-  background:
-    radial-gradient(circle at 12% 18%, rgba(45, 212, 191, 0.14), transparent 44%),
-    radial-gradient(circle at 88% 76%, rgba(14, 165, 233, 0.10), transparent 46%),
-    linear-gradient(180deg, #f3f8f7 0%, #ebf3f6 100%) !important;
-  color: #0b1924 !important;
-  border-top: 1px solid rgba(11, 25, 36, 0.06) !important;
+/* Inner Sub-Cards (Lipinski rules, gauges, metric tiles, reaction cards, queue items) */
+.gauge-card,
+.ro5-criterion,
+.bond-metric-card,
+.bento-card,
+.theory-card {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(148, 210, 232, 0.14) !important;
+  border-radius: 20px !important;
+  color: var(--ink) !important;
+}
+.gauge-card strong,
+.ro5-criterion .crit-val,
+.bond-metric-card strong,
+.bento-card h3,
+.theory-card h3 { color: var(--ink) !important; }
+.gauge-card .gauge-lbl,
+.gauge-card small,
+.ro5-criterion .crit-lbl,
+.bento-card p,
+.theory-card p { color: var(--mut) !important; }
+.gauge-track { background: rgba(148, 210, 232, 0.12) !important; border-radius: 999px !important; }
+.bond-metric-card strong { color: #5eead4 !important; font-family: var(--ed-mono) !important; }
+
+/* Subtle Horizontal Section Divider (Airy Editorial Rhythm) */
+main section:not(#home)::before {
+  content: '';
+  display: block;
+  width: min(1160px, calc(100% - 80px));
+  height: 1px;
+  margin: 0 auto 64px;
+  background: linear-gradient(90deg, transparent, rgba(94, 234, 212, 0.22), transparent);
 }
 
-/* Lab, Hero Lower, Reactions, Legal Modal & Footer: light ink scope & crisp dark-glass pills */
-section#lab,
-section#reactions,
-footer,
-.ed-hero-lower,
-#legalModal,
-#legalModalContent {
-  --ink: #edf6f8 !important;
-  --mut: #a6c2d0 !important;
-  --dim: #82a3b3 !important;
-  --border: rgba(94, 234, 212, 0.16) !important;
+/* Telemetry Strip */
+.telemetry-strip {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  padding: 20px !important;
+  margin-top: 22px !important;
 }
+.tele-val { color: #5eead4 !important; font-family: var(--ed-mono) !important; }
+.tele-lbl { color: #b5cedb !important; }
+.tele-sub { color: #7e9eb0 !important; }
 
-#legalModalContent h2 { color: #5eead4 !important; }
-#legalModalContent p,
-#legalModalContent li,
-#legalModalContent ul { color: #c4dce8 !important; }
-#legalModalContent strong { color: #ffffff !important; }
-#legalModalContent a { color: #38bdf8 !important; }
+/* Bond Metric Strip (6 clean columns) */
+#bondMetricGrid {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin-top: 18px !important;
+}
+#bondMetricGrid .bond-metric-card { padding: 14px !important; min-width: 0 !important; }
 
-/* Dark-surface secondary buttons & preset chips (fixes white-on-white pills in #home & #lab!) */
-.ed-hero-lower .btn:not(.primary),
-section#lab .btn:not(.primary),
-section#lab .preset-chip:not(.active),
-section#lab .v-pill:not(.active),
-section#lab .mode-tab-btn:not(.active),
-section#reactions .btn:not(.primary) {
-  background: rgba(255, 255, 255, 0.08) !important;
-  color: #eaf6fa !important;
-  border: 1px solid rgba(94, 234, 212, 0.24) !important;
+/* SMILES Token Chips (Theory) */
+section#theory .smiles-token-track {
+  background: rgba(4, 10, 16, 0.72) !important;
+  border: 1px solid rgba(148, 210, 232, 0.16) !important;
+  border-radius: 16px !important;
+  padding: 14px !important;
+  display: flex !important; flex-wrap: wrap !important; gap: 10px !important;
 }
-.ed-hero-lower .btn:not(.primary) span,
-section#lab .btn:not(.primary) span,
-section#lab .preset-chip:not(.active) span,
-section#lab .v-pill:not(.active) span,
-section#lab .mode-tab-btn:not(.active) span,
-section#reactions .btn:not(.primary) span {
-  color: #eaf6fa !important;
+section#theory .smiles-chip {
+  color: #7dd3fc !important; background: rgba(14, 165, 233, 0.18) !important;
+  border: 1px solid rgba(56, 189, 248, 0.42) !important;
+  font-weight: 700 !important; padding: 8px 14px !important; border-radius: 10px !important;
 }
-.ed-hero-lower .btn:not(.primary):hover,
-section#lab .btn:not(.primary):hover,
-section#lab .preset-chip:not(.active):hover,
-section#lab .v-pill:not(.active):hover,
-section#lab .mode-tab-btn:not(.active):hover,
-section#reactions .btn:not(.primary):hover {
-  background: rgba(20, 184, 166, 0.20) !important;
+section#theory .smiles-chip.ester { color: #fda4af !important; background: rgba(244, 63, 94, 0.18) !important; border-color: rgba(251, 113, 133, 0.42) !important; }
+section#theory .smiles-chip.ring { color: #6ee7b7 !important; background: rgba(16, 185, 129, 0.18) !important; border-color: rgba(52, 211, 153, 0.42) !important; }
+section#theory .smiles-chip.acid { color: #5eead4 !important; background: rgba(20, 184, 166, 0.18) !important; border-color: rgba(45, 212, 191, 0.42) !important; }
+
+/* Unified Dark Frosted Tables (Descriptors, Matrix, Leaderboard) */
+table, .prop-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  background: rgba(4, 10, 16, 0.46) !important;
+  border: 1px solid var(--border) !important;
+}
+th, .prop-table th {
+  background: rgba(20, 184, 166, 0.10) !important;
+  color: #7eeadf !important;
+  font-family: var(--ed-mono) !important;
+  font-size: 10.5px !important; letter-spacing: 0.09em !important;
+  text-transform: uppercase !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+td, .prop-table td {
+  color: var(--ink) !important;
+  border-bottom: 1px solid rgba(148, 210, 232, 0.08) !important;
+}
+tr:hover td, .prop-table tr:hover td { background: rgba(20, 184, 166, 0.06) !important; }
+
+/* Unified Inputs & Selects */
+input[type="text"], input[type="number"], select, textarea {
+  background: rgba(4, 11, 17, 0.78) !important;
+  color: var(--ink) !important;
+  border: 1px solid rgba(148, 210, 232, 0.22) !important;
+  border-radius: 14px !important;
+}
+input:focus, select:focus, textarea:focus { border-color: #2dd4bf !important; outline: none !important; }
+
+/* Unified Pill Buttons */
+.btn, .preset-chip, .v-pill, .mode-tab-btn {
+  border-radius: 999px !important;
+  font-family: var(--ed-sans) !important;
+  font-weight: 600 !important;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease !important;
+}
+.btn { padding: 10px 18px !important; }
+.btn.primary {
+  background: linear-gradient(135deg, #0d9488, #0ea5e9) !important;
+  border: 1px solid transparent !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 26px rgba(13, 148, 136, 0.28) !important;
+}
+.btn.primary span { color: #ffffff !important; }
+.btn.primary:hover { transform: translateY(-1px) !important; filter: brightness(1.07) !important; }
+
+.btn:not(.primary),
+.preset-chip:not(.active),
+.v-pill:not(.active),
+.mode-tab-btn:not(.active) {
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: #e4f2f8 !important;
+  border: 1px solid rgba(148, 210, 232, 0.22) !important;
+}
+.btn:not(.primary) span,
+.preset-chip:not(.active) span,
+.v-pill:not(.active) span,
+.mode-tab-btn:not(.active) span { color: #e4f2f8 !important; }
+.btn:not(.primary):hover,
+.preset-chip:not(.active):hover,
+.v-pill:not(.active):hover,
+.mode-tab-btn:not(.active):hover {
+  background: rgba(20, 184, 166, 0.18) !important;
   border-color: #2dd4bf !important;
   color: #ffffff !important;
 }
-
-section#reactions h3,
-section#reactions h4,
-section#reactions strong,
-section#reactions #rxnEquation,
-section#reactions #rxnReactantAName,
-section#reactions #rxnReactantBName,
-section#reactions #rxnProductName,
-section#reactions .rxn-eq-text,
-footer h3,
-footer h4,
-footer strong,
-footer a {
-  color: #f0f9fc !important;
+.mode-tab-btn.active, .v-pill.active, .preset-chip.active {
+  background: linear-gradient(135deg, #0d9488, #0ea5e9) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
 }
 
-/* Theory SMILES Interactive Token Track & Chips — crisp luminous labels */
-section#theory .smiles-token-track {
-  background: #091722 !important;
-  border: 1px solid rgba(11, 25, 36, 0.14) !important;
-  border-radius: 16px !important;
-  padding: 14px !important;
-  display: flex !important;
-  flex-wrap: wrap !important;
-  gap: 10px !important;
-}
-section#theory .smiles-chip {
-  color: #7dd3fc !important;
-  background: rgba(14, 165, 233, 0.22) !important;
-  border: 1px solid rgba(56, 189, 248, 0.50) !important;
-  font-weight: 700 !important;
-  padding: 8px 14px !important;
-  border-radius: 10px !important;
-  cursor: pointer !important;
-}
-section#theory .smiles-chip.ester {
-  color: #fda4af !important;
-  background: rgba(244, 63, 94, 0.22) !important;
-  border-color: rgba(251, 113, 133, 0.50) !important;
-}
-section#theory .smiles-chip.ring {
-  color: #6ee7b7 !important;
-  background: rgba(16, 185, 129, 0.22) !important;
-  border-color: rgba(52, 211, 153, 0.50) !important;
-}
-section#theory .smiles-chip.acid {
-  color: #5eead4 !important;
-  background: rgba(20, 184, 166, 0.22) !important;
-  border-color: rgba(45, 212, 191, 0.50) !important;
-}
-
-/* Properties Lipinski Rule of 5 Gauge Cards — bright porcelain surface & crisp dark text */
-section#properties .gauge-card,
-section#properties .ro5-criterion,
-section#properties .ro5-card,
-section#properties .ro5-gauge-card,
-section#properties .ro5-metric,
-section#properties .ro5-grid > div {
-  background: #f4f9fa !important;
-  border: 1px solid rgba(11, 25, 36, 0.12) !important;
-  border-radius: 20px !important;
-  color: #0b1924 !important;
-}
-section#properties .gauge-card *,
-section#properties .ro5-criterion *,
-section#properties .ro5-grid > div *,
-section#properties .ro5-card *,
-section#properties .ro5-gauge-card *,
-section#properties .ro5-metric * {
-  color: #162e3d !important;
-}
-section#properties .gauge-card .gauge-val,
-section#properties .gauge-card strong,
-section#properties .ro5-criterion .crit-val {
-  color: #0b1924 !important;
-  font-weight: 700 !important;
-}
-section#properties .gauge-card .gauge-lbl,
-section#properties .gauge-card .gauge-limit,
-section#properties .gauge-card small,
-section#properties .ro5-criterion .crit-lbl {
-  color: #3d5668 !important;
-}
-section#properties .gauge-card .gauge-head,
-section#properties .gauge-card .gauge-status {
-  color: #0f766e !important;
-}
-section#properties .gauge-track {
-  background: rgba(11, 25, 36, 0.10) !important;
-  border-radius: 999px !important;
-}
-
-/* Lab & Reactions: Deep Obsidian-Teal Specimen Showcase (like AgriSense's #section-molecules) */
-section#lab,
-section#reactions {
-  background:
-    radial-gradient(circle at 18% 24%, rgba(20, 184, 166, 0.18), transparent 45%),
-    radial-gradient(circle at 85% 75%, rgba(14, 165, 233, 0.14), transparent 46%),
-    linear-gradient(180deg, #07141d 0%, #050c12 100%) !important;
-  color: #edf6f8 !important;
-}
-section#lab .sechead .kicker,
-section#reactions .sechead .kicker { color: #5eead4 !important; }
-section#lab .sechead h2,
-section#reactions .sechead h2 { color: #f2f9fb !important; }
-section#lab .sechead p,
-section#reactions .sechead p { color: #9db8c7 !important; }
-
-/* Frosted White Editorial Cards (Chapters 02, 04, 05, 06, 08) */
-section#theory .card,
-section#properties .card,
-section#properties .ro5-dashboard,
-section#compare .card,
-section#quiz .card,
-section#report .card {
-  background: rgba(255, 255, 255, 0.88) !important;
-  border: 1px solid rgba(11, 25, 36, 0.08) !important;
-  border-radius: 30px !important;
-  box-shadow: 0 20px 52px rgba(7, 21, 33, 0.08) !important;
-  backdrop-filter: blur(18px) !important;
-  -webkit-backdrop-filter: blur(18px) !important;
-  color: #0b1924 !important;
-}
-
-/* Force ALL inner sub-cards & inline-styled dark panels inside light chapters to soft porcelain */
-section#theory .bento-card,
-section#theory .rule-card,
-section#theory .smiles-token,
-section#theory [style*="background:"],
-section#properties .ro5-card,
-section#properties .sim-card,
-section#properties [style*="background:rgba(2,6,23"],
-section#properties [style*="background:rgba(15,23,42"],
-section#properties [style*="background:rgba(0,240,255,0.03"],
-section#properties [style*="background:rgba(255,255,255,0.0"],
-section#quiz [style*="background:rgba(2,6,23"],
-section#quiz [style*="background:rgba(0,240,255,0.04"],
-section#quiz [style*="background:rgba(61,139,255,0.06"],
-section#quiz [style*="background:rgba(255,255,255,0.02"],
-section#report [style*="background:rgba(2,6,23"],
-section#report [style*="background:rgba(15,23,42"] {
-  background: #f4f9fa !important;
-  border: 1px solid rgba(11, 25, 36, 0.10) !important;
-  border-radius: 20px !important;
-  color: #0b1924 !important;
-  box-shadow: none !important;
-}
-
-/* Force readable dark text everywhere inside light chapters */
-section#theory h1, section#theory h2, section#theory h3, section#theory h4, section#theory strong,
-section#properties h1, section#properties h2, section#properties h3, section#properties h4, section#properties strong,
-section#compare h1, section#compare h2, section#compare h3, section#compare h4, section#compare strong,
-section#quiz h1, section#quiz h2, section#quiz h3, section#quiz h4, section#quiz strong,
-section#report h1, section#report h2, section#report h3, section#report h4, section#report strong,
-section#theory .card [style*="color:#fff"], section#theory .card [style*="color:var(--ink)"],
-section#properties .card [style*="color:#fff"], section#properties .card [style*="color:var(--ink)"],
-section#quiz .card [style*="color:#fff"], section#quiz .card [style*="color:var(--ink)"],
-section#quiz #lbTotalCount, section#quiz #lbAvgScore, section#quiz #lbTopScore,
-section#report .card [style*="color:#fff"], section#report .card [style*="color:var(--ink)"],
-section#report #reportQueueList, section#report #reportQueueList strong, section#report #reportQueueList div {
-  color: #0b1924 !important;
-}
-section#theory p, section#theory li, section#theory span,
-section#properties p, section#properties li,
-section#compare p,
-section#quiz p,
-section#report p, section#report label {
-  color: #365062 !important;
-}
-section#properties .ro5-badge,
-section#properties .pass-badge {
-  background: rgba(16, 185, 129, 0.14) !important;
-  color: #047857 !important;
-  border: 1px solid rgba(16, 185, 129, 0.30) !important;
-  border-radius: 999px !important;
-}
-section#theory code, section#properties code, section#quiz code, section#report code {
-  background: rgba(13, 148, 136, 0.10) !important;
-  color: #0f766e !important;
-  padding: 2px 7px !important;
-  border-radius: 8px !important;
-}
-section#report pre, section#report pre code {
-  background: #07141d !important;
-  color: #7eeadf !important;
-}
-section#report pre { border-radius: 18px !important; }
-
-/* IR Spectrum Bar inside porcelain chapter */
-#irSpectrumBar {
-  background: #07141d !important;
-  border-radius: 10px !important;
-  border: 1px solid rgba(11, 25, 36, 0.16) !important;
-}
-
-/* Crisp Light Tables */
-section#properties table, section#compare table, section#quiz table {
-  border-radius: 18px !important;
-  overflow: hidden !important;
-  border: 1px solid rgba(11, 25, 36, 0.10) !important;
-  background: #ffffff !important;
-}
-section#properties th, section#compare th, section#quiz th {
-  background: #e6f2f5 !important;
-  color: #0c3d4d !important;
-  font-family: var(--ed-mono) !important;
-  font-size: 10.5px !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
-  border-bottom: 1px solid rgba(11, 25, 36, 0.10) !important;
-}
-section#properties td, section#compare td, section#quiz td {
-  color: #162e3d !important;
-  border-bottom: 1px solid rgba(11, 25, 36, 0.07) !important;
-}
-section#properties tr:hover td, section#compare tr:hover td {
-  background: rgba(20, 184, 166, 0.06) !important;
-}
-
-/* Light Inputs */
-section#theory input, section#theory select,
-section#properties input, section#properties select,
-section#compare input, section#compare select,
-section#quiz input, section#quiz select,
-section#report input, section#report select, section#report textarea {
-  background: #ffffff !important;
-  color: #0b1924 !important;
-  border: 1px solid rgba(11, 25, 36, 0.16) !important;
-  border-radius: 14px !important;
-}
-
-/* Quiz Options — crisp 2x2 white cards */
+/* Quiz Options — Crisp 2x2 Frosted Glass Grid */
 #quizOptions {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -740,133 +624,68 @@ section#report input, section#report select, section#report textarea {
   margin-top: 16px !important;
 }
 #quizOptions button, #quizOptions .quiz-opt, #quizOptions .quiz-option {
-  width: 100% !important;
-  border-radius: 18px !important;
-  padding: 15px 18px !important;
-  margin: 0 !important;
+  width: 100% !important; border-radius: 18px !important;
+  padding: 15px 18px !important; margin: 0 !important;
   text-align: left !important;
-  background: #f4f9fa !important;
-  color: #0b1924 !important;
-  border: 1px solid rgba(11, 25, 36, 0.13) !important;
-  font-weight: 500 !important;
-  line-height: 1.45 !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(148, 210, 232, 0.18) !important;
+  color: var(--ink) !important; line-height: 1.45 !important;
 }
 #quizOptions button span { color: inherit !important; }
-#quizOptions button:hover {
-  border-color: #0d9488 !important;
-  background: rgba(20, 184, 166, 0.12) !important;
-}
+#quizOptions button:hover { border-color: #2dd4bf !important; background: rgba(20, 184, 166, 0.16) !important; }
 
-/* Report Queue Input Grid (zero overlap!) */
+/* Report Queue Input Grid (zero overlap) */
 section#report .queue-input-grid {
   display: grid !important;
   grid-template-columns: minmax(200px, 1.45fr) minmax(170px, 1fr) auto !important;
-  gap: 10px !important;
-  align-items: center !important;
+  gap: 10px !important; align-items: center !important;
 }
 section#report #customRepSmiles,
 section#report #customRepName { width: 100% !important; min-width: 0 !important; }
 
-/* Dark Obsidian Specimen Chapters (#lab & #reactions) */
-section#lab .card,
-section#reactions .card,
-section#lab .viewer-box,
-section#lab .mol-2d-canvas {
-  background: rgba(8, 22, 32, 0.80) !important;
-  border: 1px solid rgba(94, 234, 212, 0.18) !important;
-  border-radius: 28px !important;
-  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.40) !important;
-  color: #eef6f8 !important;
-}
-section#lab input[type="text"], section#lab select, section#reactions select {
-  background: rgba(4, 11, 17, 0.88) !important;
-  color: #eef6f8 !important;
-  border: 1px solid rgba(94, 234, 212, 0.24) !important;
-  border-radius: 14px !important;
-}
-#bondMetricGrid {
-  display: grid !important;
-  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-  gap: 12px !important;
-  margin-top: 18px !important;
-}
-#bondMetricGrid .bond-metric-card {
-  background: rgba(255, 255, 255, 0.05) !important;
-  border: 1px solid rgba(94, 234, 212, 0.18) !important;
-  border-radius: 20px !important;
-  padding: 14px !important;
-  min-width: 0 !important;
-}
-#bondMetricGrid strong { color: #5eead4 !important; font-family: var(--ed-mono) !important; }
-
-/* Universal Pill Buttons (zero purple/harsh blue) */
-.btn {
-  border-radius: 999px !important;
-  padding: 10px 18px !important;
-  font-family: var(--ed-sans) !important;
-  font-weight: 600 !important;
-  transition: transform 0.18s ease, filter 0.18s ease !important;
-}
-.btn.primary, .btn.primary span {
-  background: linear-gradient(135deg, #0d9488, #0ea5e9) !important;
-  border-color: transparent !important;
-  color: #ffffff !important;
-  box-shadow: 0 10px 24px rgba(13, 148, 136, 0.28) !important;
-}
-.btn.primary span { background: transparent !important; box-shadow: none !important; }
-.btn.primary:hover { transform: translateY(-1px) !important; filter: brightness(1.06) !important; }
-
-section#theory .btn:not(.primary),
-section#properties .btn:not(.primary),
-section#compare .btn:not(.primary),
-section#quiz .btn:not(.primary),
-section#report .btn:not(.primary) {
-  background: #ffffff !important;
-  color: #0b1924 !important;
-  border: 1px solid rgba(11, 25, 36, 0.16) !important;
-}
-section#theory .btn:not(.primary) span,
-section#properties .btn:not(.primary) span,
-section#compare .btn:not(.primary) span,
-section#quiz .btn:not(.primary) span,
-section#report .btn:not(.primary) span {
-  color: #0b1924 !important;
-}
-
-.preset-chip, .v-pill, .mode-tab-btn { border-radius: 999px !important; }
-.mode-tab-btn.active, .v-pill.active, .preset-chip.active {
-  background: linear-gradient(135deg, #0d9488, #0ea5e9) !important;
-  border-color: transparent !important;
-  color: #ffffff !important;
-}
-
-/* Clean JSME Container */
+/* JSME Full-Width Container */
 #jsme_container, #jsmeContainer {
   width: 100% !important; min-width: 100% !important;
   border-radius: 18px !important; overflow: hidden !important;
 }
 
-/* Editorial Footer */
-footer {
-  background: #061118 !important;
-  border-top: 1px solid rgba(94, 234, 212, 0.16) !important;
-  color: #9cb8c7 !important;
+/* Reaction Simulator 2D SmilesDrawer Canvases */
+#rxnReactantA2D canvas, #rxnReactantB2D canvas, #rxnProduct2D canvas,
+#rxnReactantA2D svg, #rxnReactantB2D svg, #rxnProduct2D svg {
+  max-width: 100% !important; max-height: 98px !important;
+  display: block; margin: 0 auto;
 }
+
+/* Legal Modal Contrast */
+#legalModalContent h2 { color: #5eead4 !important; }
+#legalModalContent p, #legalModalContent li, #legalModalContent ul { color: #c4dce8 !important; }
+#legalModalContent strong { color: #ffffff !important; }
+#legalModalContent a { color: #38bdf8 !important; }
+
+/* Seamless Footer */
+footer {
+  position: relative; z-index: 2;
+  background: #040a0f !important;
+  border-top: 1px solid rgba(148, 210, 232, 0.12) !important;
+  color: var(--mut) !important;
+  padding: 46px 0 34px !important;
+}
+footer h3, footer h4, footer strong, footer a { color: #eef6fa !important; }
 
 /* Responsive */
 @media (max-width: 1024px) {
   #bondMetricGrid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-  .ed-hero-lower .telemetry-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .telemetry-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
 @media (max-width: 820px) {
-  .ed-hero-stage { height: auto !important; min-height: 780px !important; }
-  .ed-hero-bottom { grid-template-columns: 1fr !important; padding-top: 240px !important; }
+  .ed-hero-stage { height: auto !important; min-height: 760px !important; }
+  .ed-hero-bottom { grid-template-columns: 1fr !important; padding-top: 220px !important; }
   .ed-hero-scroll-btn { order: 3; justify-self: center; }
   section#report .queue-input-grid { grid-template-columns: 1fr !important; }
   main section .wrap { padding: 0 20px !important; }
 }
 @media (max-width: 680px) {
   .ed-hero-stage { padding: 92px 16px 24px !important; }
-  #bondMetricGrid, #quizOptions, .ed-hero-lower .telemetry-strip { grid-template-columns: 1fr !important; }
+  #bondMetricGrid, #quizOptions, .telemetry-strip { grid-template-columns: 1fr !important; }
   .puture-dots { display: none !important; }
 }
