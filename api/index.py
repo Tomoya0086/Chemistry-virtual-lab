@@ -1179,12 +1179,23 @@ def get_class_leaderboard(class_code="SRM-CHEM-101"):
         "persistence": "supabase" if (SUPABASE_URL and SUPABASE_KEY) else "local_disk"
     }
 
+MAX_BODY_BYTES = 65536
+MAX_SMILES_LEN = 500
+MAX_SEQ_LEN = 100
+MAX_SYNC_BATCH = 20
+
+def _clean_text(val, max_len=64, default=""):
+    s = str(val if val is not None else default)
+    s = re.sub(r'<[^>]*>', '', s)
+    s = re.sub(r'[\x00-\x1f\x7f]', '', s).strip()
+    return (s[:max_len] or default)
+
 def add_leaderboard_entry(name, reg_no, score, class_code="SRM-CHEM-101", anonymous=False):
-    code = (class_code or "SRM-CHEM-101").strip().upper()
+    code = _clean_text(class_code, 24, "SRM-CHEM-101").upper()
     now_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
-    
-    clean_name = (name or "Student").strip()
-    clean_reg = (reg_no or "RA2611030050019").strip()
+
+    clean_name = _clean_text(name, 64, "Student")
+    clean_reg = _clean_text(reg_no, 32, "RA2611030050019")
     try:
         val_score = int(score)
     except Exception:
@@ -1227,16 +1238,22 @@ def sync_leaderboard_entries(entry_list):
     entries = load_leaderboard()
     existing_keys = {f"{e.get('regNo')}_{e.get('timestamp')}_{e.get('score')}" for e in entries}
     added = 0
-    for e in entry_list:
+    for e in entry_list[:MAX_SYNC_BATCH]:
         if isinstance(e, dict) and e.get("regNo"):
-            key = f"{e.get('regNo')}_{e.get('timestamp')}_{e.get('score')}"
+            clean_reg = _clean_text(e.get("regNo"), 32, "RA2611030050019")
+            clean_ts = _clean_text(e.get("timestamp"), 24, "")
+            try:
+                clean_score = max(0, min(100, int(e.get("score", 0))))
+            except Exception:
+                clean_score = 0
+            key = f"{clean_reg}_{clean_ts}_{clean_score}"
             if key not in existing_keys:
                 clean_e = {
-                    "name": str(e.get("name", "Student")).strip(),
-                    "regNo": str(e.get("regNo", "RA2611030050019")).strip(),
-                    "score": max(0, min(100, int(e.get("score", 0)))),
-                    "classCode": str(e.get("classCode", "SRM-CHEM-101")).strip().upper(),
-                    "timestamp": str(e.get("timestamp", "")),
+                    "name": _clean_text(e.get("name"), 64, "Student"),
+                    "regNo": clean_reg,
+                    "score": clean_score,
+                    "classCode": _clean_text(e.get("classCode"), 24, "SRM-CHEM-101").upper(),
+                    "timestamp": clean_ts,
                     "anonymous": bool(e.get("anonymous", False))
                 }
                 entries.append(clean_e)
@@ -1254,28 +1271,36 @@ class handler(BaseHTTPRequestHandler):
     """Comprehensive HTTP Request Handler for all Cheminformatics API routes."""
 
     def _get_allowed_origin(self):
-        origin = self.headers.get('Origin', '')
+        origin = self.headers.get('Origin', '').strip()
         if not origin:
-            return '*'
-        # Strict origin whitelist: localhost, 127.0.0.1, Vercel deployments, SRM institutional domains
+            return None
+        # Strict origin whitelist: localhost, 127.0.0.1, project Vercel deployments, SRM domains
         allowed_patterns = [
             r'^https?://localhost(:\d+)?$',
             r'^https?://127\.0\.0\.1(:\d+)?$',
-            r'^https?://[a-zA-Z0-9\-]+\.vercel\.app$',
+            r'^https://chemistry-virtual-[a-zA-Z0-9\-]+-hoctf\.vercel\.app$',
+            r'^https://chemistry-virtual-lab[a-zA-Z0-9\-]*\.vercel\.app$',
             r'^https?://([a-zA-Z0-9\-]+\.)?srmist\.edu\.in$'
         ]
         for pat in allowed_patterns:
             if re.match(pat, origin):
                 return origin
-        return 'https://srmist.edu.in'
+        return None
 
     def _set_headers(self, status=200):
         self.send_response(status)
-        self.send_header('Content-Type', 'application/json')
-        self.send_header('Access-Control-Allow-Origin', self._get_allowed_origin())
+        self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.send_header('X-Frame-Options', 'DENY')
+        self.send_header('Referrer-Policy', 'strict-origin-when-cross-origin')
+        self.send_header('Cache-Control', 'no-store')
+        allowed = self._get_allowed_origin()
+        if allowed:
+            self.send_header('Access-Control-Allow-Origin', allowed)
+            self.send_header('Access-Control-Allow-Credentials', 'true')
+            self.send_header('Vary', 'Origin')
         self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
         self.send_header('Access-Control-Allow-Headers', 'Content-Type, Authorization')
-        self.send_header('Access-Control-Allow-Credentials', 'true')
         self.end_headers()
 
     def do_OPTIONS(self):
@@ -1343,6 +1368,10 @@ class handler(BaseHTTPRequestHandler):
         # Spectral predictions
         if path.endswith('/spectra'):
             smiles = query.get('smiles', [''])[0]
+            if len(smiles) > MAX_SMILES_LEN:
+                self._set_headers(400)
+                self.wfile.write(json.dumps({"valid": False, "error": "SMILES exceeds maximum allowed length"}).encode('utf-8'))
+                return
             res = predict_spectra(smiles)
             self._set_headers(200 if res.get('valid') else 400)
             self.wfile.write(json.dumps(res).encode('utf-8'))
@@ -1351,7 +1380,14 @@ class handler(BaseHTTPRequestHandler):
         # Similarity search
         if path.endswith('/similarity'):
             smiles = query.get('smiles', [''])[0]
-            top_n = int(query.get('top_n', ['5'])[0])
+            if len(smiles) > MAX_SMILES_LEN:
+                self._set_headers(400)
+                self.wfile.write(json.dumps({"valid": False, "error": "SMILES exceeds maximum allowed length"}).encode('utf-8'))
+                return
+            try:
+                top_n = max(1, min(20, int(query.get('top_n', ['5'])[0])))
+            except Exception:
+                top_n = 5
             res = calculate_similarity(smiles, top_n)
             self._set_headers(200 if res.get('valid') else 400)
             self.wfile.write(json.dumps(res).encode('utf-8'))
@@ -1360,6 +1396,10 @@ class handler(BaseHTTPRequestHandler):
         # Peptide translation
         if path.endswith('/peptide'):
             seq = query.get('seq', [''])[0]
+            if len(seq) > MAX_SEQ_LEN:
+                self._set_headers(400)
+                self.wfile.write(json.dumps({"valid": False, "error": "Peptide sequence exceeds maximum allowed length"}).encode('utf-8'))
+                return
             res = peptide_to_smiles(seq)
             self._set_headers(200 if res.get('valid') else 400)
             self.wfile.write(json.dumps(res).encode('utf-8'))
@@ -1368,6 +1408,10 @@ class handler(BaseHTTPRequestHandler):
         # Validate SMILES with pedagogy
         if path.endswith('/validate'):
             smiles = query.get('smiles', [''])[0]
+            if len(smiles) > MAX_SMILES_LEN:
+                self._set_headers(400)
+                self.wfile.write(json.dumps({"valid": False, "error": "SMILES exceeds maximum allowed length"}).encode('utf-8'))
+                return
             res = validate_smiles_pedagogical(smiles)
             self._set_headers(200 if res.get('valid') else 400)
             self.wfile.write(json.dumps(res).encode('utf-8'))
@@ -1376,7 +1420,7 @@ class handler(BaseHTTPRequestHandler):
         # 3D SDF
         if path.endswith('/sdf'):
             smiles = query.get('smiles', [None])[0]
-            if smiles:
+            if smiles and len(smiles) <= MAX_SMILES_LEN:
                 sdf = get_3d_sdf(smiles)
                 if sdf:
                     self._set_headers(200)
@@ -1389,7 +1433,7 @@ class handler(BaseHTTPRequestHandler):
 
         # Leaderboard & Class Progress
         if path.endswith('/leaderboard'):
-            class_code = query.get('classCode', ['SRM-CHEM-101'])[0]
+            class_code = _clean_text(query.get('classCode', ['SRM-CHEM-101'])[0], 24, 'SRM-CHEM-101')
             res = get_class_leaderboard(class_code)
             self._set_headers(200)
             self.wfile.write(json.dumps(res).encode('utf-8'))
@@ -1398,6 +1442,10 @@ class handler(BaseHTTPRequestHandler):
         # Calculate properties
         smiles = query.get('smiles', [None])[0]
         if smiles:
+            if len(smiles) > MAX_SMILES_LEN:
+                self._set_headers(400)
+                self.wfile.write(json.dumps({"valid": False, "error": "SMILES exceeds maximum allowed length"}).encode('utf-8'))
+                return
             result = calculate_molecular_properties(smiles)
             self._set_headers(200 if result.get('valid', True) else 400)
             self.wfile.write(json.dumps(result).encode('utf-8'))
@@ -1437,14 +1485,27 @@ class handler(BaseHTTPRequestHandler):
             matched = self.headers.get('x-matched-path', '') or self.headers.get('x-now-route-matches', '')
             if matched and not matched.startswith('/api?'):
                 path = matched.split('?')[0].rstrip('/')
-        content_len = int(self.headers.get('Content-Length', 0))
-        body = self.rfile.read(content_len).decode('utf-8') if content_len > 0 else '{}'
+        try:
+            content_len = int(self.headers.get('Content-Length', 0))
+        except Exception:
+            self._set_headers(400)
+            self.wfile.write(json.dumps({"error": "Invalid Content-Length"}).encode('utf-8'))
+            return
+        if content_len < 0 or content_len > MAX_BODY_BYTES:
+            self._set_headers(413)
+            self.wfile.write(json.dumps({"error": "Request body too large"}).encode('utf-8'))
+            return
+        body = self.rfile.read(content_len).decode('utf-8', errors='replace') if content_len > 0 else '{}'
         
         try:
             payload = json.loads(body)
         except Exception:
             self._set_headers(400)
             self.wfile.write(json.dumps({"error": "Invalid JSON payload"}).encode('utf-8'))
+            return
+        if not isinstance(payload, dict):
+            self._set_headers(400)
+            self.wfile.write(json.dumps({"error": "JSON object payload expected"}).encode('utf-8'))
             return
 
         if path.endswith('/react'):
@@ -1469,8 +1530,15 @@ class handler(BaseHTTPRequestHandler):
             return
 
         if path.endswith('/similarity'):
-            smiles = payload.get('smiles', '')
-            top_n = payload.get('top_n', 5)
+            smiles = str(payload.get('smiles', ''))
+            if len(smiles) > MAX_SMILES_LEN:
+                self._set_headers(400)
+                self.wfile.write(json.dumps({"valid": False, "error": "SMILES exceeds maximum allowed length"}).encode('utf-8'))
+                return
+            try:
+                top_n = max(1, min(20, int(payload.get('top_n', 5))))
+            except Exception:
+                top_n = 5
             res = calculate_similarity(smiles, top_n)
             self._set_headers(200 if res.get('valid') else 400)
             self.wfile.write(json.dumps(res).encode('utf-8'))
@@ -1494,10 +1562,10 @@ class handler(BaseHTTPRequestHandler):
             self.wfile.write(json.dumps(res).encode('utf-8'))
             return
 
-        smiles = payload.get('smiles', '')
-        if not smiles:
+        smiles = str(payload.get('smiles', ''))
+        if not smiles or len(smiles) > MAX_SMILES_LEN:
             self._set_headers(400)
-            self.wfile.write(json.dumps({"valid": False, "error": "SMILES field is required"}).encode('utf-8'))
+            self.wfile.write(json.dumps({"valid": False, "error": "Valid SMILES field (<= 500 chars) is required"}).encode('utf-8'))
             return
 
         result = calculate_molecular_properties(smiles)

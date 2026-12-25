@@ -452,15 +452,54 @@ section#report {
   border-top: 1px solid rgba(11, 25, 36, 0.06) !important;
 }
 
-/* Lab, Reactions & Footer: re-scope light ink variables so zero dark-on-dark text exists! */
+/* Lab, Hero Lower, Reactions, Legal Modal & Footer: light ink scope & crisp dark-glass pills */
 section#lab,
 section#reactions,
 footer,
-.ed-hero-lower {
+.ed-hero-lower,
+#legalModal,
+#legalModalContent {
   --ink: #edf6f8 !important;
   --mut: #a6c2d0 !important;
   --dim: #82a3b3 !important;
   --border: rgba(94, 234, 212, 0.16) !important;
+}
+
+#legalModalContent h2 { color: #5eead4 !important; }
+#legalModalContent p,
+#legalModalContent li,
+#legalModalContent ul { color: #c4dce8 !important; }
+#legalModalContent strong { color: #ffffff !important; }
+#legalModalContent a { color: #38bdf8 !important; }
+
+/* Dark-surface secondary buttons & preset chips (fixes white-on-white pills in #home & #lab!) */
+.ed-hero-lower .btn:not(.primary),
+section#lab .btn:not(.primary),
+section#lab .preset-chip:not(.active),
+section#lab .v-pill:not(.active),
+section#lab .mode-tab-btn:not(.active),
+section#reactions .btn:not(.primary) {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #eaf6fa !important;
+  border: 1px solid rgba(94, 234, 212, 0.24) !important;
+}
+.ed-hero-lower .btn:not(.primary) span,
+section#lab .btn:not(.primary) span,
+section#lab .preset-chip:not(.active) span,
+section#lab .v-pill:not(.active) span,
+section#lab .mode-tab-btn:not(.active) span,
+section#reactions .btn:not(.primary) span {
+  color: #eaf6fa !important;
+}
+.ed-hero-lower .btn:not(.primary):hover,
+section#lab .btn:not(.primary):hover,
+section#lab .preset-chip:not(.active):hover,
+section#lab .v-pill:not(.active):hover,
+section#lab .mode-tab-btn:not(.active):hover,
+section#reactions .btn:not(.primary):hover {
+  background: rgba(20, 184, 166, 0.20) !important;
+  border-color: #2dd4bf !important;
+  color: #ffffff !important;
 }
 
 section#reactions h3,
