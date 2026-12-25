@@ -213,7 +213,7 @@ header.floating-header.scrolled .nav-island-bar {
   .nav-link-item { padding: 5px 7px !important; font-size: 11px !important; }
   #themeStatusText { display: none !important; }
 }
-@media (max-width: 960px) {
+@media (max-width: 1040px) {
   .nav-pill-track { display: none !important; }
   .menu-toggle { display: inline-flex !important; border-radius: 999px !important; color: #0c1924 !important; }
 }
@@ -525,7 +525,7 @@ section#report .card {
   color: #0c1924 !important;
 }
 
-/* Sub-cards inside Porcelain chapters */
+/* Sub-cards inside Porcelain chapters — enforce crisp dark ink on light cards */
 section#theory .rule-card,
 section#theory [style*="background:rgba(2,6,23"],
 section#theory [style*="background: rgba(2, 6, 23"],
@@ -537,6 +537,72 @@ section#quiz [style*="background:rgba(2,6,23"] {
   border: 1px solid rgba(12, 25, 36, 0.10) !important;
   border-radius: 20px !important;
   color: #0c1924 !important;
+}
+
+/* Fix inline white/pale text inside Porcelain chapters (#theory Lipinski, #quiz Leaderboard, #report Queue) */
+section#theory .card [style*="color:#fff"],
+section#theory .card [style*="color: #fff"],
+section#theory .card [style*="color:#ffffff"],
+section#theory .card [style*="color:var(--ink)"],
+section#quiz .card [style*="color:#fff"],
+section#quiz .card [style*="color: #fff"],
+section#quiz .card [style*="color:#ffffff"],
+section#quiz .card [style*="color:var(--ink)"],
+section#report .card [style*="color:#fff"],
+section#report .card [style*="color: #fff"],
+section#report .card [style*="color:#ffffff"],
+section#report .card [style*="color:var(--ink)"] {
+  color: #0c1924 !important;
+}
+section#theory .card strong,
+section#quiz .card strong,
+section#report .card strong,
+section#properties .card strong,
+section#compare .card strong {
+  color: #0b1824 !important;
+}
+section#quiz .lb-stat-val,
+section#quiz #lbTotalCount,
+section#quiz #lbAvgScore,
+section#quiz #lbTopScore,
+section#report #reportQueueList,
+section#report #reportQueueList strong,
+section#report #reportQueueList span,
+section#report #reportQueueList div {
+  color: #0f2433 !important;
+}
+section#report [style*="background:rgba(15,23,42"],
+section#report [style*="background: rgba(15, 23, 42"] {
+  background: #eef5f9 !important;
+  border: 1px solid rgba(12, 25, 36, 0.12) !important;
+  border-radius: 18px !important;
+  color: #0c1924 !important;
+}
+section#report [style*="background:rgba(15,23,42"] label,
+section#report [style*="background:rgba(15,23,42"] span,
+section#report [style*="background:rgba(15,23,42"] div {
+  color: #243b4d !important;
+}
+section#report .btn.primary,
+section#report .btn.primary span {
+  color: #ffffff !important;
+}
+section#report .queue-input-grid {
+  display: grid !important;
+  grid-template-columns: minmax(200px, 1.45fr) minmax(170px, 1fr) auto !important;
+  gap: 10px !important;
+  align-items: center !important;
+}
+@media (max-width: 780px) {
+  section#report .queue-input-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+section#report #customRepSmiles,
+section#report #customRepName {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
 }
 
 /* Inputs & selects inside Porcelain chapters */
