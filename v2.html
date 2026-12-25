@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChemLab — Interactive Molecular Workstation | SRM IST</title>
+<meta name="description" content="Tactile, scroll-reactive 2D & 3D Cheminformatics Virtual Laboratory.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f766e' stroke-width='2'%3E%3Cpath d='M10 2v7.3L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9.3V2'/%3E%3Cpath d='M8.5 2h7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   CHEMLAB V2 — TACTILE EDITORIAL SCIENCE (Zero Purple • Zero AI Slop)
+   Warm Laboratory Porcelain • Emerald-Teal • Amber Reagent • Deep Forest Ink
+   ========================================================================== */
+:root {
+  --paper: #f5f7f3;
+  --paper-2: #ebf1ee;
+  --glass: rgba(255, 255, 255, 0.76);
+  --glass-solid: rgba(255, 255, 255, 0.92);
+  --ink: #0f1f1e;
+  --ink-2: #3d5654;
+  --ink-3: #68807d;
+  --line: rgba(15, 31, 30, 0.09);
+  --line-strong: rgba(15, 31, 30, 0.16);
+  --emerald: #0f766e;
+  --emerald-bright: #14b8a6;
+  --amber: #b45309;
+  --cobalt: #1d4ed8;
+  --crimson: #be123c;
+  --forest: #0b1b1c;
+  --forest-2: #12292b;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --mx: 50%;
+  --my: 50%;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  scroll-behavior: auto;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+  line-height: 1.55;
+}
+
+/* Fixed Ambient Three.js Glass Molecule Canvas (Follows Scroll & Cursor!) */
+#threeBg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Subtle Optical Paper Grain */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.025;
+  background-image: radial-gradient(#0f1f1e 0.6px, transparent 0.6px);
+  background-size: 16px 16px;
+}
+
+/* Delicate Magnetic Cursor Ring */
+.cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  width: 34px; height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 118, 110, 0.42);
+  pointer-events: none;
+  z-index: 200;
+  transform: translate(-50%, -50%);
+  transition: width 0.25s var(--ease), height 0.25s var(--ease), background 0.25s var(--ease), border-color 0.25s var(--ease), opacity 0.25s;
+  opacity: 0;
+}
+.cursor-ring.visible { opacity: 1; }
+.cursor-ring.hover {
+  width: 56px; height: 56px;
+  background: rgba(20, 184, 166, 0.10);
+  border-color: rgba(15, 118, 110, 0.72);
+}
+@media (hover: none), (pointer: coarse) {
+  .cursor-ring { display: none !important; }
+}
+
+/* Scroll Progress Hairline */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--emerald), var(--amber));
+  z-index: 150;
+}
+
+/* Floating Minimal Pill Navbar */
+.nav {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1160px, calc(100% - 28px));
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px 8px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 36px rgba(15, 31, 30, 0.08);
+  transition: background 0.35s var(--ease), border-color 0.35s var(--ease), color 0.35s var(--ease);
+}
+.nav.over-dark {
+  background: rgba(11, 27, 28, 0.78);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #eef5f3;
+}
+.nav-brand {
+  display: inline-flex; align-items: center; gap: 9px;
+  text-decoration: none; color: inherit;
+  font-family: var(--serif); font-size: 1.32rem; letter-spacing: 0.01em;
+}
+.nav-dot {
+  width: 10px; height: 10px; border-radius: 999px;
+  background: linear-gradient(135deg, var(--emerald-bright), var(--emerald));
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.16);
+}
+.nav-links { display: flex; gap: 4px; align-items: center; }
+.nav-links a {
+  text-decoration: none; color: inherit; opacity: 0.72;
+  font-size: 0.84rem; font-weight: 500;
+  padding: 7px 13px; border-radius: 999px;
+  transition: opacity 0.2s, background 0.2s;
+}
+.nav-links a:hover, .nav-links a.active {
+  opacity: 1; background: rgba(15, 118, 110, 0.10);
+}
+.nav.over-dark .nav-links a:hover, .nav.over-dark .nav-links a.active {
+  background: rgba(255, 255, 255, 0.12);
+}
+.btn-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  border: 0; border-radius: 999px;
+  padding: 10px 18px;
+  font-family: var(--sans); font-size: 0.84rem; font-weight: 600;
+  text-decoration: none; cursor: pointer;
+  background: var(--ink); color: #f6f8f5;
+  transition: transform 0.25s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.btn-pill:hover { transform: translateY(-2px); background: var(--emerald); box-shadow: 0 12px 26px rgba(15, 118, 110, 0.26); }
+.btn-pill.emerald { background: var(--emerald); color: #fff; }
+.btn-pill.emerald:hover { background: #0d625b; }
+.btn-pill.ghost {
+  background: rgba(255, 255, 255, 0.65); color: var(--ink);
+  border: 1px solid var(--line-strong);
+}
+.btn-pill.ghost:hover { background: #fff; box-shadow: 0 8px 20px rgba(15, 31, 30, 0.08); }
+.nav.over-dark .btn-pill { background: #f2f7f4; color: #0b1b1c; }
+
+/* Layout Shell */
+main { position: relative; z-index: 2; }
+.wrap { width: min(1220px, calc(100% - 48px)); margin: 0 auto; }
+
+/* Tactile Magnetic Spotlight Card */
+.mag-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--glass);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--line);
+  box-shadow: 0 16px 44px rgba(15, 31, 30, 0.06);
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out, box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.mag-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(360px circle at var(--mx) var(--my), rgba(20, 184, 166, 0.14), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.mag-card:hover {
+  border-color: rgba(15, 118, 110, 0.28);
+  box-shadow: 0 24px 60px rgba(15, 31, 30, 0.11);
+}
+.mag-card:hover::after { opacity: 1; }
+
+/* Typography */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--emerald); margin-bottom: 14px;
+}
+.eyebrow::before {
+  content: ''; width: 18px; height: 1px; background: currentColor;
+}
+h1.hero-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(3.4rem, 8.8vw, 7.6rem);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+h1.hero-title em { font-style: italic; color: var(--emerald); }
+h2.sec-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+h2.sec-title em { font-style: italic; color: var(--emerald); }
+.lead { font-size: 1.04rem; color: var(--ink-2); max-width: 560px; line-height: 1.62; }
+
+/* ==========================================================================
+   01. HERO — Spacious Airy Editorial Opening (3D Glass Molecule Moves Behind)
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 112px 0 46px;
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: end;
+  gap: 36px;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.hero-photo-card {
+  padding: 14px;
+  border-radius: 30px;
+}
+.hero-photo-wrap {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #e9efec;
+}
+.hero-photo-wrap img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+.hero-photo-card:hover .hero-photo-wrap img { transform: scale(1.05); }
+.hero-photo-meta {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 6px 4px;
+  font-family: var(--mono); font-size: 0.72rem; color: var(--ink-2);
+}
+.hero-scroll-hint {
+  margin-top: 42px;
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 18px; border-top: 1px solid var(--line);
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+
+/* ==========================================================================
+   02. EDITORIAL PHOTOGRAPHIC BENTO (Real Macro Lab Photography + Parallax)
+   ========================================================================== */
+.section { padding: 110px 0; position: relative; }
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 22px;
+  margin-top: 44px;
+}
+.photo-bento {
+  position: relative;
+  border-radius: 30px;
+  overflow: hidden;
+  min-height: 390px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 28px;
+  border: 1px solid var(--line);
+}
+.photo-bento img {
+  position: absolute; inset: -6%; width: 112%; height: 112%;
+  object-fit: cover; z-index: 0;
+  will-change: transform;
+}
+.photo-bento .scrim {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(180deg, rgba(245,247,243,0.08) 0%, rgba(11,27,28,0.78) 100%);
+}
+.photo-bento .content { position: relative; z-index: 2; color: #f6f8f5; }
+.photo-bento .tag {
+  display: inline-block; font-family: var(--mono); font-size: 0.66rem;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 5px 11px; border-radius: 999px;
+  background: rgba(255,255,255,0.18); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.24); margin-bottom: 10px;
+}
+.photo-bento h3 { font-family: var(--serif); font-size: 2rem; font-weight: 400; line-height: 1.05; }
+.photo-bento p { margin-top: 6px; font-size: 0.9rem; color: rgba(246,248,245,0.86); max-width: 460px; }
+
+/* ==========================================================================
+   03. SCROLL-DRIVEN SMILES → 2D → 3D STORY EXPLORER
+   ========================================================================== */
+.story-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 28px;
+  margin-top: 40px;
+  align-items: start;
+}
+.smiles-token-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
+.tok-btn {
+  border: 1px solid var(--line-strong);
+  background: #fff; color: var(--ink);
+  border-radius: 14px; padding: 12px 16px;
+  font-family: var(--mono); font-size: 0.95rem; font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), background 0.2s, color 0.2s, border-color 0.2s;
+}
+.tok-btn:hover { transform: translateY(-2px); border-color: var(--emerald); }
+.tok-btn.active { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+.tok-detail {
+  padding: 22px; border-radius: 22px;
+  background: #fff; border: 1px solid var(--line);
+}
+.tok-detail h4 { font-family: var(--serif); font-size: 1.55rem; font-weight: 400; margin-bottom: 4px; }
+.tok-detail .hybrid { font-family: var(--mono); font-size: 0.76rem; color: var(--amber); margin-bottom: 10px; }
+.tok-detail p { font-size: 0.9rem; color: var(--ink-2); }
+
+/* ==========================================================================
+   04. INTERACTIVE 2D & 3D MOLECULAR WORKBENCH (Live 3Dmol + SmilesDrawer!)
+   ========================================================================== */
+.lab-shell {
+  padding: 28px;
+  border-radius: 34px;
+  margin-top: 34px;
+}
+.lab-controls {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  margin-bottom: 16px;
+}
+.lab-input {
+  flex: 1 1 260px;
+  padding: 13px 18px; border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: #fff; color: var(--ink);
+  font-family: var(--mono); font-size: 0.92rem;
+  outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+}
+.lab-input:focus { border-color: var(--emerald); box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.14); }
+.preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.preset-pill {
+  border: 1px solid var(--line); background: rgba(255,255,255,0.72);
+  color: var(--ink-2); padding: 7px 14px; border-radius: 999px;
+  font-size: 0.82rem; font-weight: 600; cursor: pointer;
+  transition: all 0.2s var(--ease);
+}
+.preset-pill:hover { border-color: var(--emerald); color: var(--emerald); transform: translateY(-1px); }
+.preset-pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.lab-viewports {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 18px;
+}
+.vp-card {
+  position: relative;
+  border-radius: 26px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  min-height: 390px;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.vp-card.dark-3d {
+  background: radial-gradient(circle at 30% 25%, #163335 0%, #0a1819 72%);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f0f6f4;
+}
+.vp-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+.vp-card.dark-3d .vp-head { border-bottom-color: rgba(255,255,255,0.08); color: rgba(240,246,244,0.68); }
+.vp-2d-stage {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding: 18px;
+}
+.vp-2d-stage svg { max-width: 100%; height: 240px; }
+#viewer3d { flex: 1; width: 100%; min-height: 330px; position: relative; }
+.dock-3d {
+  position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+  z-index: 10; display: flex; gap: 4px; padding: 5px;
+  border-radius: 999px;
+  background: rgba(10, 24, 25, 0.78); backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+.dock-btn {
+  border: 0; background: transparent; color: #dbe9e7;
+  font-size: 0.74rem; font-weight: 600; padding: 6px 12px;
+  border-radius: 999px; cursor: pointer; white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+.dock-btn.active { background: var(--emerald-bright); color: #051817; }
+
+/* Animated Metric Gauges */
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+.metric-box {
+  padding: 18px; border-radius: 20px;
+  background: #fff; border: 1px solid var(--line);
+}
+.metric-lbl { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+.metric-val { font-family: var(--mono); font-size: 1.4rem; font-weight: 600; color: var(--ink); margin: 4px 0; font-variant-numeric: tabular-nums; }
+.metric-bar { height: 5px; border-radius: 999px; background: var(--paper-2); overflow: hidden; margin-top: 8px; }
+.metric-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--emerald), var(--emerald-bright)); transition: width 0.6s var(--ease); }
+
+/* ==========================================================================
+   05. DEEP FOREST-SLATE REACTION BENCH (Single Intentional Contrast Band)
+   ========================================================================== */
+.forest-band {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(20, 184, 166, 0.16), transparent 46%),
+    radial-gradient(circle at 82% 80%, rgba(180, 83, 9, 0.14), transparent 44%),
+    var(--forest);
+  color: #eef5f3;
+  padding: 108px 0;
+  border-radius: 44px;
+  margin: 40px 18px;
+}
+.forest-band h2.sec-title { color: #f6faf8; }
+.forest-band h2.sec-title em { color: #5eead4; }
+.forest-band .eyebrow { color: #5eead4; }
+.forest-band .lead { color: rgba(238, 245, 243, 0.76); }
+.rxn-bar {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  margin: 30px 0 22px;
+}
+.rxn-select {
+  flex: 1 1 300px; padding: 13px 16px; border-radius: 999px;
+  background: rgba(255,255,255,0.08); color: #fff;
+  border: 1px solid rgba(255,255,255,0.18);
+  font-family: var(--sans); font-size: 0.92rem;
+}
+.rxn-select option { background: #0b1b1c; color: #fff; }
+.rxn-eq {
+  text-align: center; padding: 20px; border-radius: 22px;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10);
+  font-family: var(--mono); font-size: clamp(0.96rem, 2vw, 1.32rem);
+  color: #ffffff; margin-bottom: 20px;
+}
+.rxn-grid {
+  display: grid; grid-template-columns: 1fr auto 1fr auto 1.15fr;
+  gap: 14px; align-items: center;
+}
+.rxn-node {
+  padding: 18px; border-radius: 24px; text-align: center;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.11);
+}
+.rxn-node.product {
+  background: rgba(20, 184, 166, 0.12);
+  border-color: rgba(94, 234, 212, 0.36);
+}
+.rxn-node h4 { font-family: var(--serif); font-size: 1.45rem; font-weight: 400; margin: 4px 0 8px; color: #fff; }
+.rxn-node svg { max-width: 100%; height: 104px; display: block; margin: 0 auto; }
+.rxn-op { font-family: var(--mono); font-size: 1.6rem; color: #5eead4; text-align: center; }
+.rxn-mech {
+  margin-top: 20px; padding: 18px 22px; border-radius: 20px;
+  background: rgba(255,255,255,0.04); border-left: 3px solid #5eead4;
+  color: rgba(238,245,243,0.82); font-size: 0.92rem;
+}
+
+/* Footer */
+footer {
+  padding: 54px 0 44px;
+  border-top: 1px solid var(--line);
+  font-size: 0.86rem; color: var(--ink-2);
+}
+.foot-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+footer a { color: var(--emerald); text-decoration: none; font-weight: 600; }
+
+/* Responsive */
+@media (max-width: 960px) {
+  .nav-links { display: none; }
+  .hero-inner, .bento-grid, .story-grid, .lab-viewports { grid-template-columns: 1fr; }
+  .metrics-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rxn-grid { grid-template-columns: 1fr; }
+  .forest-band { margin: 20px 10px; border-radius: 28px; padding: 72px 0; }
+}
+@media (max-width: 600px) {
+  .wrap { width: calc(100% - 28px); }
+  .hero { padding-top: 96px; }
+  .metrics-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="threeBg" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProg"></div>
+
+<!-- Minimal Floating Pill Navbar -->
+<nav class="nav" id="topNav">
+  <a href="#top" class="nav-brand">
+    <span class="nav-dot"></span>
+    <span>ChemLab</span>
+  </a>
+  <div class="nav-links">
+    <a href="#explore" class="active">Showcase</a>
+    <a href="#theory">SMILES</a>
+    <a href="#lab">2D &amp; 3D Lab</a>
+    <a href="#reactions">Reactions</a>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <a href="/" class="btn-pill ghost" style="padding:8px 14px;font-size:0.78rem">Classic Lab</a>
+    <a href="#lab" class="btn-pill emerald" style="padding:8px 16px;font-size:0.8rem">Open Workbench</a>
+  </div>
+</nav>
+
+<main id="top">
+  <!-- 01. AIRY EDITORIAL HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">SRM IST &bull; Division of Chemistry</div>
+          <h1 class="hero-title">
+            See every bond<br>
+            in <em>living</em> light.
+          </h1>
+          <p class="lead" style="margin-top:22px">
+            A tactile, scroll-driven cheminformatics studio. Move your cursor to bend the molecular field,
+            scroll through macro lab photography, and inspect real 2D &amp; 3D structures powered by your Python engine.
+          </p>
+          <div class="hero-actions">
+            <a href="#lab" class="btn-pill emerald">Launch 3D Workbench &nearr;</a>
+            <a href="#explore" class="btn-pill ghost">Explore Visual Story</a>
+          </div>
+        </div>
+
+        <div class="mag-card hero-photo-card">
+          <div class="hero-photo-wrap">
+            <img src="assets/hero-lab.jpg" alt="Borosilicate Erlenmeyer flask with luminous emerald solution and floating molecule">
+          </div>
+          <div class="hero-photo-meta">
+            <span>FIG 01 &bull; SOLVATION</span>
+            <span id="heroMolBadge" style="color:var(--emerald);font-weight:600">ETHANOL &bull; C₂H₆O</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll-hint">
+        <span>Scroll to fly through the molecule</span>
+        <span>Move cursor to interact &darr;</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. EDITORIAL PHOTOGRAPHIC BENTO (Real Macro Lab Photography + Scroll Parallax) -->
+  <section class="section" id="explore">
+    <div class="wrap">
+      <div class="eyebrow">Visual Craft &bull; Real Chemistry</div>
+      <h2 class="sec-title">Science that feels <em>tactile</em>,<br>not trapped in a spreadsheet.</h2>
+      <p class="lead" style="margin-top:14px">
+        Macro glassware photography paired with live cheminformatics computation and hardware-accelerated WebGL conformers.
+      </p>
+
+      <div class="bento-grid">
+        <div class="photo-bento mag-card" style="background:linear-gradient(155deg,#0d2a29 0%,#0f4f4a 52%,#1c3f3d 100%)">
+          <canvas id="rippleCanvas" style="position:absolute;inset:0;width:100%;height:100%;z-index:0"></canvas>
+          <div class="scrim" style="background:linear-gradient(180deg,rgba(11,27,28,0.05) 0%,rgba(11,27,28,0.72) 100%)"></div>
+          <div class="content">
+            <span class="tag">01 &bull; Move Cursor Here &bull; Kinetics</span>
+            <h3>Real-time descriptors, zero clutter</h3>
+            <p>Interactive fluid-ripple kinetics paired with live Python 3.14 MW, LogP, TPSA, and Lipinski compliance calculations.</p>
+          </div>
+        </div>
+
+        <div class="photo-bento mag-card" style="background:linear-gradient(145deg,#0e2230 0%,#0f3d4c 58%,#162b2d 100%)">
+          <canvas id="latticeCanvas" style="position:absolute;inset:0;width:100%;height:100%;z-index:0"></canvas>
+          <div class="scrim" style="background:linear-gradient(180deg,rgba(11,27,28,0.05) 0%,rgba(11,27,28,0.74) 100%)"></div>
+          <div class="content">
+            <span class="tag">02 &bull; Hover to Tilt &bull; Crystallography</span>
+            <h3>From 1D text to 3D space</h3>
+            <p>Real-time rotating hexagonal lattice geometry—inspect any molecule in Ball &amp; Stick, Stick, or Spacefill CPK below.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. INTERACTIVE SMILES STORY EXPLORER -->
+  <section class="section" id="theory" style="padding-top:40px">
+    <div class="wrap">
+      <div class="eyebrow">Interactive Syntax</div>
+      <h2 class="sec-title">Decode Aspirin,<br>one <em>functional group</em> at a time.</h2>
+
+      <div class="story-grid">
+        <div class="mag-card" style="padding:30px">
+          <div style="font-family:var(--mono);font-size:0.7rem;letter-spacing:0.14em;color:var(--ink-3);text-transform:uppercase">
+            Tap any SMILES token
+          </div>
+          <div class="smiles-token-row" id="tokRow">
+            <button class="tok-btn active" data-idx="0">CC(=O)</button>
+            <button class="tok-btn" data-idx="1">O</button>
+            <button class="tok-btn" data-idx="2">c1ccccc1</button>
+            <button class="tok-btn" data-idx="3">C(=O)O</button>
+          </div>
+          <div class="tok-detail" id="tokDetail">
+            <h4 id="tokTitle">Acetyl Carbonyl Group</h4>
+            <div class="hybrid" id="tokHybrid">sp³ Methyl — sp² Carbonyl (C=O)</div>
+            <p id="tokDesc">Reactive ester handle that transfers its acetyl group to COX enzyme Ser-530, blocking prostaglandin synthesis.</p>
+          </div>
+        </div>
+
+        <div class="mag-card" style="padding:30px">
+          <div style="font-family:var(--mono);font-size:0.7rem;letter-spacing:0.14em;color:var(--ink-3);text-transform:uppercase;margin-bottom:14px">
+            Live Aspirin Topology (SmilesDrawer SVG)
+          </div>
+          <div style="background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;display:grid;place-items:center;min-height:220px">
+            <svg id="aspirinSvg" width="380" height="190" viewBox="0 0 380 190" style="max-width:100%;height:auto"></svg>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:14px;font-family:var(--mono);font-size:0.74rem;color:var(--ink-2)">
+            <span>C₉H₈O₄</span>
+            <span style="color:var(--emerald)">180.16 g/mol &bull; 4/4 Lipinski PASS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. LIVE 2D & 3D MOLECULAR WORKBENCH -->
+  <section class="section" id="lab">
+    <div class="wrap">
+      <div class="eyebrow">Live Workstation &bull; Python API Connected</div>
+      <h2 class="sec-title">Inspect any molecule<br>in <em>2D &amp; 3D</em>.</h2>
+
+      <div class="mag-card lab-shell">
+        <div class="lab-controls">
+          <input type="text" class="lab-input" id="smilesInput" value="CCO" placeholder="Enter SMILES (e.g. CCO, c1ccccc1, CC(=O)Oc1ccccc1C(=O)O)">
+          <button class="btn-pill emerald" id="analyzeBtn">Analyze &amp; Render &rarr;</button>
+        </div>
+
+        <div class="preset-row" id="presetRow">
+          <button class="preset-pill active" data-smiles="CCO" data-name="Ethanol">Ethanol</button>
+          <button class="preset-pill" data-smiles="c1ccccc1" data-name="Benzene">Benzene</button>
+          <button class="preset-pill" data-smiles="Cn1cnc2c1c(=O)n(C)c(=O)n2C" data-name="Caffeine">Caffeine</button>
+          <button class="preset-pill" data-smiles="CC(=O)Oc1ccccc1C(=O)O" data-name="Aspirin">Aspirin</button>
+          <button class="preset-pill" data-smiles="CC(=O)Nc1ccc(O)cc1" data-name="Paracetamol">Paracetamol</button>
+          <button class="preset-pill" data-smiles="CC(C)Cc1ccc(C(C)C(=O)O)cc1" data-name="Ibuprofen">Ibuprofen</button>
+        </div>
+
+        <div class="lab-viewports">
+          <div class="vp-card">
+            <div class="vp-head">
+              <span>2D Skeletal Graph</span>
+              <span id="vp2dFormula" style="color:var(--emerald)">C₂H₆O</span>
+            </div>
+            <div class="vp-2d-stage">
+              <svg id="labSvg2d" width="340" height="230" viewBox="0 0 340 230"></svg>
+              <div id="vp2dName" style="font-family:var(--serif);font-size:1.5rem;margin-top:4px">Ethanol</div>
+            </div>
+          </div>
+
+          <div class="vp-card dark-3d">
+            <div class="vp-head">
+              <span>3D WebGL Conformer &bull; Drag to Rotate</span>
+              <span id="vp3dStatus" style="color:#5eead4">LIVE SDF</span>
+            </div>
+            <div id="viewer3d"></div>
+            <div class="dock-3d">
+              <button class="dock-btn active" data-style="ballAndStick">Ball &amp; Stick</button>
+              <button class="dock-btn" data-style="stick">Stick</button>
+              <button class="dock-btn" data-style="sphere">Spacefill</button>
+              <button class="dock-btn" id="spinBtn">Spin</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric-box">
+            <div class="metric-lbl">Mol. Weight</div>
+            <div class="metric-val" id="mMw">46.07</div>
+            <div class="metric-bar"><div class="metric-fill" id="bMw" style="width:10%"></div></div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-lbl">LogP (Lipophilicity)</div>
+            <div class="metric-val" id="mLogp">-0.00</div>
+            <div class="metric-bar"><div class="metric-fill" id="bLogp" style="width:20%"></div></div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-lbl">TPSA (Å²)</div>
+            <div class="metric-val" id="mTpsa">20.23</div>
+            <div class="metric-bar"><div class="metric-fill" id="bTpsa" style="width:18%"></div></div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-lbl">H-Donors / Acceptors</div>
+            <div class="metric-val" id="mHb">1 / 1</div>
+            <div class="metric-bar"><div class="metric-fill" id="bHb" style="width:20%"></div></div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-lbl">Sigma / Pi Bonds</div>
+            <div class="metric-val" id="mBonds">8 / 0</div>
+            <div class="metric-bar"><div class="metric-fill" id="bBonds" style="width:32%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. SINGLE INTENTIONAL FOREST-SLATE REACTION BENCH -->
+  <section class="forest-band" id="reactions" data-dark="true">
+    <div class="wrap">
+      <div class="eyebrow">Organic Transformations</div>
+      <h2 class="sec-title">Watch reactions <em>transform</em><br>in two dimensions.</h2>
+      <p class="lead" style="margin-top:12px">
+        Select from the live curriculum reaction catalog fetched straight from your Python serverless engine.
+      </p>
+
+      <div class="rxn-bar">
+        <select class="rxn-select" id="rxnSelect"></select>
+        <button class="btn-pill emerald" id="rxnLoadBtn">Inspect Product in 3D &uarr;</button>
+      </div>
+
+      <div class="rxn-eq" id="rxnEq">CH₃COOH + CH₃CH₂OH ⇌[H⁺] CH₃COOCH₂CH₃ + H₂O</div>
+
+      <div class="rxn-grid">
+        <div class="rxn-node">
+          <div style="font-family:var(--mono);font-size:0.65rem;letter-spacing:0.14em;color:#8bb4b0">REACTANT A</div>
+          <h4 id="rxnAName">Acetic Acid</h4>
+          <svg id="rxnASvg" width="210" height="104" viewBox="0 0 210 104"></svg>
+        </div>
+        <div class="rxn-op">+</div>
+        <div class="rxn-node">
+          <div style="font-family:var(--mono);font-size:0.65rem;letter-spacing:0.14em;color:#8bb4b0">REACTANT B</div>
+          <h4 id="rxnBName">Ethanol</h4>
+          <svg id="rxnBSvg" width="210" height="104" viewBox="0 0 210 104"></svg>
+        </div>
+        <div class="rxn-op">&rarr;</div>
+        <div class="rxn-node product">
+          <div style="font-family:var(--mono);font-size:0.65rem;letter-spacing:0.14em;color:#5eead4">PRIMARY PRODUCT</div>
+          <h4 id="rxnPName">Ethyl Acetate</h4>
+          <svg id="rxnPSvg" width="210" height="104" viewBox="0 0 210 104"></svg>
+        </div>
+      </div>
+
+      <div class="rxn-mech" id="rxnMech">
+        Protonation of the carbonyl oxygen activates the carboxylic carbon toward nucleophilic attack by ethanol.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-flex">
+    <div>
+      <strong style="font-family:var(--serif);font-size:1.25rem;font-weight:400;color:var(--ink)">ChemLab Preview v2</strong>
+      <div style="font-size:0.8rem;color:var(--ink-3);margin-top:2px">SRM Institute of Science and Technology, Tiruchirappalli &bull; Zero-purple tactile redesign prototype</div>
+    </div>
+    <div style="display:flex;gap:18px">
+      <a href="/">Open Classic 8-Chapter Lab &nearr;</a>
+      <a href="#top">Back to Top &uarr;</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Vendored Local + Lightweight CDNs -->
+<script src="assets/vendor/three.min.js"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/3Dmol-min.js"></script>
+<script src="https://unpkg.com/smiles-drawer@2.1.7/dist/smiles-drawer.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+<script>
+(function(){
+  'use strict';
+
+  function esc(v){
+    return String(v == null ? '' : v)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  /* ------------------------------------------------------------------------
+     1. LENIS SMOOTH SCROLL & SCROLL PROGRESS
+     ------------------------------------------------------------------------ */
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(window.Lenis && !reduceMotion){
+    var lenis = new window.Lenis({
+      lerp: 0.085,
+      smoothWheel: true,
+      prevent: function(el){ return !!(el && el.closest('#viewer3d')); }
+    });
+    if(window.ScrollTrigger) lenis.on('scroll', window.ScrollTrigger.update);
+    function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+  }
+
+  var prog = document.getElementById('scrollProg');
+  var nav = document.getElementById('topNav');
+  var darkBand = document.getElementById('reactions');
+  function onScrollUI(){
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if(prog && max > 0) prog.style.width = (window.scrollY / max * 100) + '%';
+    if(nav && darkBand){
+      var r = darkBand.getBoundingClientRect();
+      nav.classList.toggle('over-dark', r.top < 80 && r.bottom > 80);
+    }
+  }
+  window.addEventListener('scroll', onScrollUI, { passive: true });
+
+  /* ------------------------------------------------------------------------
+     2. MAGNETIC CURSOR RING & CARD SPOTLIGHT / 3D TILT
+     ------------------------------------------------------------------------ */
+  var ring = document.getElementById('cursorRing');
+  var rx = window.innerWidth / 2, ry = window.innerHeight / 2;
+  var tx = rx, ty = ry;
+  var mouseNdc = { x: 0, y: 0 };
+
+  window.addEventListener('mousemove', function(e){
+    tx = e.clientX; ty = e.clientY;
+    mouseNdc.x = (e.clientX / window.innerWidth) * 2 - 1;
+    mouseNdc.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    if(ring) ring.classList.add('visible');
+  }, { passive: true });
+
+  document.addEventListener('mouseleave', function(){ if(ring) ring.classList.remove('visible'); });
+
+  function animateRing(){
+    rx += (tx - rx) * 0.16;
+    ry += (ty - ry) * 0.16;
+    if(ring){ ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; }
+    requestAnimationFrame(animateRing);
+  }
+  if(!reduceMotion) requestAnimationFrame(animateRing);
+
+  document.querySelectorAll('a, button, select, .mag-card').forEach(function(el){
+    el.addEventListener('mouseenter', function(){ if(ring) ring.classList.add('hover'); });
+    el.addEventListener('mouseleave', function(){ if(ring) ring.classList.remove('hover'); });
+  });
+
+  // Subtle physical spotlight & gentle tilt on .mag-card
+  if(!reduceMotion){
+    document.querySelectorAll('.mag-card').forEach(function(card){
+      card.addEventListener('mousemove', function(e){
+        var r = card.getBoundingClientRect();
+        var x = e.clientX - r.left, y = e.clientY - r.top;
+        card.style.setProperty('--mx', x + 'px');
+        card.style.setProperty('--my', y + 'px');
+        if(!card.classList.contains('lab-shell')){
+          var rotX = ((y / r.height) - 0.5) * -3.5;
+          var rotY = ((x / r.width) - 0.5) * 3.5;
+          card.style.transform = 'perspective(1100px) rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg)';
+        }
+      });
+      card.addEventListener('mouseleave', function(){
+        card.style.transform = '';
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     3. LIVE THREE.JS GLASS MOLECULE BACKGROUND (Scroll & Cursor Reactive!)
+     ------------------------------------------------------------------------ */
+  (function initThree(){
+    var canvas = document.getElementById('threeBg');
+    if(!canvas || !window.THREE) return;
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0.2, 11);
+
+    // Bright Daylight Studio Lighting (Emerald, Warm Amber, Soft White — ZERO purple!)
+    scene.add(new THREE.AmbientLight(0xffffff, 0.92));
+    var key = new THREE.DirectionalLight(0xffffff, 1.35);
+    key.position.set(8, 10, 8); scene.add(key);
+    var fill = new THREE.PointLight(0x14b8a6, 2.2, 30);
+    fill.position.set(-7, 2, 6); scene.add(fill);
+    var rim = new THREE.PointLight(0xd97706, 1.2, 26);
+    rim.position.set(7, -5, 4); scene.add(rim);
+
+    var cluster = new THREE.Group();
+    scene.add(cluster);
+
+    // Caffeine-inspired ring + satellite atoms crafted with glossy ceramic/glass materials
+    var matTeal = new THREE.MeshPhysicalMaterial({ color: 0x0f766e, roughness: 0.18, metalness: 0.08, clearcoat: 1.0, clearcoatRoughness: 0.1, transparent: true, opacity: 0.85 });
+    var matGlass = new THREE.MeshPhysicalMaterial({ color: 0xd9ece7, roughness: 0.12, metalness: 0.05, clearcoat: 1.0, transparent: true, opacity: 0.58 });
+    var matAmber = new THREE.MeshPhysicalMaterial({ color: 0xd97706, roughness: 0.22, metalness: 0.15, clearcoat: 1.0, transparent: true, opacity: 0.78 });
+    var matBond = new THREE.MeshStandardMaterial({ color: 0x7b9693, roughness: 0.35, metalness: 0.35, transparent: true, opacity: 0.45 });
+
+    var nodes = [
+      { p: [0, 1.4, 0], r: 0.36, m: matTeal }, { p: [1.22, 0.7, 0.25], r: 0.28, m: matGlass },
+      { p: [1.22, -0.7, -0.15], r: 0.34, m: matAmber }, { p: [0, -1.4, 0.1], r: 0.30, m: matGlass },
+      { p: [-1.22, -0.7, 0.3], r: 0.36, m: matTeal }, { p: [-1.22, 0.7, -0.2], r: 0.28, m: matGlass },
+      { p: [2.45, 1.25, 0.4], r: 0.22, m: matTeal }, { p: [-2.4, -1.2, 0.5], r: 0.24, m: matAmber },
+      { p: [0, 2.7, -0.35], r: 0.20, m: matGlass }, { p: [0, -2.75, 0.25], r: 0.22, m: matTeal }
+    ];
+    var bonds = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[1,6],[4,7],[0,8],[3,9]];
+
+    nodes.forEach(function(n){
+      var mesh = new THREE.Mesh(new THREE.SphereGeometry(n.r, 32, 32), n.m);
+      mesh.position.set(n.p[0], n.p[1], n.p[2]);
+      cluster.add(mesh);
+    });
+    bonds.forEach(function(b){
+      var a = new THREE.Vector3().fromArray(nodes[b[0]].p);
+      var c = new THREE.Vector3().fromArray(nodes[b[1]].p);
+      var diff = new THREE.Vector3().subVectors(c, a);
+      var cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, diff.length(), 16), matBond);
+      cyl.position.copy(a).addScaledVector(diff, 0.5);
+      cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), diff.normalize());
+      cluster.add(cyl);
+    });
+
+    // Subtle drifting dust spheres
+    var dustGeo = new THREE.BufferGeometry();
+    var count = 90, pos = new Float32Array(count * 3);
+    for(var i = 0; i < count; i++){
+      pos[i*3] = (Math.random() - 0.5) * 20;
+      pos[i*3+1] = (Math.random() - 0.5) * 14;
+      pos[i*3+2] = (Math.random() - 0.5) * 8 - 2;
+    }
+    dustGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    var dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: 0x0f766e, size: 0.08, transparent: true, opacity: 0.34 }));
+    scene.add(dust);
+
+    // Position softly to the upper-left/right so hero typography stays razor legible
+    cluster.position.set(2.4, 0.8, -1.2);
+    cluster.scale.setScalar(1.25);
+
+    var scrollP = 0;
+    window.addEventListener('scroll', function(){
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      scrollP = max > 0 ? window.scrollY / max : 0;
+    }, { passive: true });
+
+    window.addEventListener('resize', function(){
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    var clock = new THREE.Clock();
+    function tick(){
+      var t = clock.getElapsedTime();
+      cluster.rotation.y += (mouseNdc.x * 0.55 + scrollP * Math.PI * 2.2 - cluster.rotation.y) * 0.04;
+      cluster.rotation.x += (-mouseNdc.y * 0.35 + scrollP * 1.1 + Math.sin(t * 0.4) * 0.08 - cluster.rotation.x) * 0.04;
+      cluster.position.x = 2.4 - Math.sin(scrollP * Math.PI) * 5.2 + mouseNdc.x * 0.45;
+      cluster.position.y = 0.8 - scrollP * 1.2 + Math.cos(t * 0.5) * 0.25 + mouseNdc.y * 0.3;
+      dust.rotation.y = t * 0.025 + mouseNdc.x * 0.06;
+      renderer.render(scene, camera);
+      requestAnimationFrame(tick);
+    }
+    tick();
+  })();
+
+  /* ------------------------------------------------------------------------
+     3B. INTERACTIVE BENTO CANVASES (Fluid Ripples & 3D Hexagonal Lattice)
+     ------------------------------------------------------------------------ */
+  (function initRippleCard(){
+    var cv = document.getElementById('rippleCanvas');
+    if(!cv) return;
+    var ctx = cv.getContext('2d');
+    var ripples = [], bubbles = [];
+    function resize(){ cv.width = cv.offsetWidth || 640; cv.height = cv.offsetHeight || 390; }
+    resize(); window.addEventListener('resize', resize);
+    for(var i=0;i<26;i++) bubbles.push({ x: Math.random(), y: Math.random(), r: 2 + Math.random()*5, v: 0.0008 + Math.random()*0.0018 });
+    cv.parentElement.addEventListener('mousemove', function(e){
+      var r = cv.getBoundingClientRect();
+      if(ripples.length < 18) ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, rad: 4, a: 0.65 });
+    });
+    setInterval(function(){
+      if(ripples.length < 6) ripples.push({ x: cv.width*(0.2+Math.random()*0.6), y: cv.height*(0.2+Math.random()*0.5), rad: 4, a: 0.45 });
+    }, 1400);
+    function draw(){
+      ctx.clearRect(0,0,cv.width,cv.height);
+      bubbles.forEach(function(b){
+        b.y -= b.v; if(b.y < -0.05){ b.y = 1.05; b.x = Math.random(); }
+        ctx.beginPath(); ctx.arc(b.x*cv.width, b.y*cv.height, b.r, 0, Math.PI*2);
+        ctx.fillStyle = 'rgba(153,246,228,0.22)'; ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 0.8; ctx.stroke();
+      });
+      for(var i=ripples.length-1;i>=0;i--){
+        var rp = ripples[i]; rp.rad += 1.9; rp.a -= 0.009;
+        if(rp.a <= 0){ ripples.splice(i,1); continue; }
+        ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.rad, 0, Math.PI*2);
+        ctx.strokeStyle = 'rgba(94,234,212,' + rp.a.toFixed(3) + ')';
+        ctx.lineWidth = 1.6; ctx.stroke();
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+
+  (function initLatticeCard(){
+    var cv = document.getElementById('latticeCanvas');
+    if(!cv) return;
+    var ctx = cv.getContext('2d');
+    var mx = 0, my = 0, ang = 0;
+    function resize(){ cv.width = cv.offsetWidth || 480; cv.height = cv.offsetHeight || 390; }
+    resize(); window.addEventListener('resize', resize);
+    cv.parentElement.addEventListener('mousemove', function(e){
+      var r = cv.getBoundingClientRect();
+      mx = ((e.clientX - r.left) / r.width - 0.5) * 1.1;
+      my = ((e.clientY - r.top) / r.height - 0.5) * 0.9;
+    });
+    function draw(){
+      ang += 0.008;
+      ctx.clearRect(0,0,cv.width,cv.height);
+      var cx = cv.width / 2, cy = cv.height * 0.42;
+      var pts = [];
+      for(var layer=-1; layer<=1; layer++){
+        for(var k=0; k<6; k++){
+          var a = k * Math.PI/3 + ang + mx;
+          var rad = 68 + (layer === 0 ? 18 : 0);
+          var x = Math.cos(a) * rad, y = layer * 42, z = Math.sin(a) * rad;
+          var rotY = y * Math.cos(my + 0.35) - z * Math.sin(my + 0.35);
+          var rotZ = y * Math.sin(my + 0.35) + z * Math.cos(my + 0.35);
+          var sc = 260 / (260 + rotZ + 120);
+          pts.push({ x: cx + x*sc, y: cy + rotY*sc, z: rotZ, sc: sc, l: layer, k: k });
+        }
+      }
+      ctx.lineWidth = 1.25;
+      pts.forEach(function(p, i){
+        var next = pts[Math.floor(i/6)*6 + (i+1)%6];
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(next.x, next.y);
+        ctx.strokeStyle = 'rgba(125,211,252,' + (0.28 + p.sc*0.35).toFixed(2) + ')'; ctx.stroke();
+        if(i < 12){
+          var down = pts[i+6];
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(down.x, down.y);
+          ctx.strokeStyle = 'rgba(94,234,212,0.28)'; ctx.stroke();
+        }
+      });
+      pts.sort(function(a,b){ return b.z - a.z; }).forEach(function(p){
+        ctx.beginPath(); ctx.arc(p.x, p.y, 6*p.sc, 0, Math.PI*2);
+        ctx.fillStyle = p.l === 0 ? '#5eead4' : '#7dd3fc';
+        ctx.globalAlpha = 0.45 + p.sc * 0.5;
+        ctx.fill(); ctx.globalAlpha = 1;
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+
+  /* ------------------------------------------------------------------------
+     4. GSAP SCROLL CHOREOGRAPHY (Parallax Photos & Smooth Reveals)
+     ------------------------------------------------------------------------ */
+  if(window.gsap && window.ScrollTrigger && !reduceMotion){
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.utils.toArray('[data-parallax]').forEach(function(img){
+      var amt = parseFloat(img.getAttribute('data-parallax') || '16');
+      gsap.fromTo(img, { yPercent: -amt * 0.35 }, {
+        yPercent: amt * 0.35, ease: 'none',
+        scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true }
+      });
+    });
+    gsap.from('.hero-title, .hero .lead, .hero-actions', {
+      y: 28, opacity: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out'
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     5. SMILESDRAWER V2 HELPER
+     ------------------------------------------------------------------------ */
+  var SD_LIGHT = { C: '#0f1f1e', O: '#be123c', N: '#1d4ed8', F: '#0f766e', CL: '#047857', BR: '#b45309', S: '#ca8a04', P: '#c2410c', H: '#64748b', BACKGROUND: 'transparent' };
+  var SD_DARK  = { C: '#eef6f4', O: '#fda4af', N: '#7dd3fc', F: '#5eead4', CL: '#6ee7b7', BR: '#fcd34d', S: '#fde047', P: '#fdba74', H: '#cbd5e1', BACKGROUND: 'transparent' };
+
+  function draw2D(svgId, smiles, isDark){
+    var el = document.getElementById(svgId);
+    if(!el || !window.SmilesDrawer || !smiles) return;
+    try {
+      var w = parseInt(el.getAttribute('width') || '210', 10);
+      var h = parseInt(el.getAttribute('height') || '104', 10);
+      var smi = new window.SmilesDrawer.SmiDrawer({
+        width: w, height: h, padding: 16, bondThickness: 1.7,
+        fontSizeLarge: 12, fontSizeSmall: 7.5,
+        themes: { light: SD_LIGHT, dark: SD_DARK }
+      });
+      smi.draw(smiles, '#' + svgId, isDark ? 'dark' : 'light');
+    } catch(e){}
+  }
+
+  /* ------------------------------------------------------------------------
+     6. INTERACTIVE SMILES TOKEN EXPLORER
+     ------------------------------------------------------------------------ */
+  var TOKENS = [
+    { t: 'Acetyl Carbonyl Group', h: 'sp³ Methyl — sp² Carbonyl (C=O)', d: 'Reactive ester handle that transfers its acetyl group to COX enzyme Ser-530, blocking prostaglandin synthesis.' },
+    { t: 'Phenolic Ester Oxygen', h: 'sp³ / partial sp² Bridging Oxygen', d: 'Links the acetyl group to the benzene ring; lone-pair resonance modulates ester hydrolysis speed.' },
+    { t: 'Aromatic Benzene Core', h: 'Planar sp² Ring (6π Hückel System)', d: 'Lowercase atoms mark aromaticity; digit pair 1…1 closes the 6-membered ring for hydrophobic π-stacking.' },
+    { t: 'Carboxylic Acid Moiety', h: 'sp² C(=O) — Ionizable –OH', d: 'Forms key ionic salt-bridge interactions inside the active site (pKₐ ≈ 3.5).' }
+  ];
+  document.querySelectorAll('#tokRow .tok-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('#tokRow .tok-btn').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var item = TOKENS[parseInt(btn.getAttribute('data-idx'), 10)];
+      document.getElementById('tokTitle').innerText = item.t;
+      document.getElementById('tokHybrid').innerText = item.h;
+      document.getElementById('tokDesc').innerText = item.d;
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     7. LIVE 2D & 3D WORKBENCH (Connected to /api/calculate & /api/sdf!)
+     ------------------------------------------------------------------------ */
+  var viewer3d = null;
+  var curStyle = 'ballAndStick';
+  var spinning = true;
+  var activeSmiles = 'CCO';
+
+  function apply3DStyle(){
+    if(!viewer3d) return;
+    viewer3d.setStyle({}, {});
+    if(curStyle === 'ballAndStick') viewer3d.setStyle({}, { stick: { radius: 0.14, colorscheme: 'Jmol' }, sphere: { scale: 0.30, colorscheme: 'Jmol' } });
+    else if(curStyle === 'stick') viewer3d.setStyle({}, { stick: { radius: 0.18, colorscheme: 'Jmol' } });
+    else if(curStyle === 'sphere') viewer3d.setStyle({}, { sphere: { colorscheme: 'Jmol' } });
+    viewer3d.render();
+  }
+
+  function loadMolecule(smiles, label){
+    smiles = (smiles || '').trim();
+    if(!smiles) return;
+    activeSmiles = smiles;
+    document.getElementById('smilesInput').value = smiles;
+    draw2D('labSvg2d', smiles, false);
+    if(label){
+      document.getElementById('vp2dName').innerText = label;
+      document.getElementById('heroMolBadge').innerText = label.toUpperCase();
+    }
+
+    // Live Python API: descriptors
+    fetch('/api/calculate?smiles=' + encodeURIComponent(smiles))
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        var p = d && d.properties ? d.properties : d;
+        if(!p) return;
+        var f = p['Molecular Formula'] || '';
+        var mw = parseFloat(p['Molecular Weight'] || 0);
+        var lp = parseFloat(p['LogP'] || 0);
+        var tpsa = parseFloat(p['TPSA'] || 0);
+        var hbd = p['Hydrogen Bond Donors'] != null ? p['Hydrogen Bond Donors'] : 0;
+        var hba = p['Hydrogen Bond Acceptors'] != null ? p['Hydrogen Bond Acceptors'] : 0;
+        var sig = p['Sigma Bonds'] != null ? p['Sigma Bonds'] : (p['Sigma (σ) Bonds'] || 0);
+        var pi = p['Pi Bonds'] != null ? p['Pi Bonds'] : (p['Pi (π) Bonds'] || 0);
+        if(f) document.getElementById('vp2dFormula').innerText = f;
+        document.getElementById('mMw').innerText = mw ? mw.toFixed(2) : '—';
+        document.getElementById('bMw').style.width = Math.min(100, mw / 5) + '%';
+        document.getElementById('mLogp').innerText = isNaN(lp) ? '—' : lp.toFixed(2);
+        document.getElementById('bLogp').style.width = Math.min(100, Math.max(8, (lp + 2) * 14)) + '%';
+        document.getElementById('mTpsa').innerText = isNaN(tpsa) ? '—' : tpsa.toFixed(2);
+        document.getElementById('bTpsa').style.width = Math.min(100, tpsa / 1.4) + '%';
+        document.getElementById('mHb').innerText = hbd + ' / ' + hba;
+        document.getElementById('bHb').style.width = Math.min(100, (Number(hbd) + Number(hba)) * 10) + '%';
+        document.getElementById('mBonds').innerText = sig + ' / ' + pi;
+        document.getElementById('bBonds').style.width = Math.min(100, (Number(sig) + Number(pi)) * 3.2) + '%';
+      }).catch(function(){});
+
+    // Live Python API: 3D SDF conformer
+    fetch('/api/sdf?smiles=' + encodeURIComponent(smiles))
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        var box = document.getElementById('viewer3d');
+        if(!box || !window.$3Dmol || !d || !d.sdf) return;
+        if(!viewer3d){
+          viewer3d = window.$3Dmol.createViewer(box, { backgroundColor: 'rgba(10,24,25,0)' });
+        }
+        viewer3d.clear();
+        viewer3d.addModel(d.sdf, 'sdf');
+        apply3DStyle();
+        viewer3d.zoomTo();
+        viewer3d.spin(spinning ? 'y' : false, 0.6);
+        viewer3d.render();
+        document.getElementById('vp3dStatus').innerText = 'LIVE SDF';
+      }).catch(function(){
+        document.getElementById('vp3dStatus').innerText = 'OFFLINE';
+      });
+  }
+
+  document.getElementById('analyzeBtn').addEventListener('click', function(){
+    loadMolecule(document.getElementById('smilesInput').value, 'Custom Molecule');
+  });
+  document.getElementById('smilesInput').addEventListener('keydown', function(e){
+    if(e.key === 'Enter') loadMolecule(this.value, 'Custom Molecule');
+  });
+  document.querySelectorAll('#presetRow .preset-pill').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('#presetRow .preset-pill').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      loadMolecule(btn.getAttribute('data-smiles'), btn.getAttribute('data-name'));
+    });
+  });
+  document.querySelectorAll('.dock-btn[data-style]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.dock-btn[data-style]').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      curStyle = btn.getAttribute('data-style');
+      apply3DStyle();
+    });
+  });
+  document.getElementById('spinBtn').addEventListener('click', function(){
+    spinning = !spinning;
+    this.classList.toggle('active', spinning);
+    if(viewer3d) viewer3d.spin(spinning ? 'y' : false, 0.6);
+  });
+
+  /* ------------------------------------------------------------------------
+     8. REACTION SIMULATOR (Connected to /api/reactions + SmilesDrawer!)
+     ------------------------------------------------------------------------ */
+  var rxns = [], activeRxn = null;
+  function renderRxn(r){
+    if(!r) return;
+    activeRxn = r;
+    document.getElementById('rxnEq').innerText = r.equation || '';
+    document.getElementById('rxnAName').innerText = r.reactantAName || r.reactantA || 'Reactant A';
+    document.getElementById('rxnBName').innerText = r.reactantBName || r.reactantB || 'Reactant B';
+    document.getElementById('rxnPName').innerText = r.productName || r.product || 'Product';
+    document.getElementById('rxnMech').innerText = r.mechanism || '';
+    draw2D('rxnASvg', r.reactantA || '', true);
+    draw2D('rxnBSvg', r.reactantB || '', true);
+    draw2D('rxnPSvg', r.product || '', true);
+  }
+  fetch('/api/reactions').then(function(r){ return r.json(); }).then(function(list){
+    if(!Array.isArray(list) || !list.length) return;
+    rxns = list;
+    var sel = document.getElementById('rxnSelect');
+    sel.innerHTML = list.map(function(r, i){
+      return '<option value="' + i + '">' + esc((i+1) + '. ' + (r.name || r.id)) + '</option>';
+    }).join('');
+    renderRxn(list[0]);
+    sel.addEventListener('change', function(){ renderRxn(rxns[parseInt(sel.value, 10)]); });
+  }).catch(function(){});
+
+  document.getElementById('rxnLoadBtn').addEventListener('click', function(){
+    if(activeRxn && activeRxn.product){
+      loadMolecule(activeRxn.product, activeRxn.productName || 'Reaction Product');
+      document.getElementById('lab').scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+
+  // Boot initial drawings once SmilesDrawer finishes parsing
+  window.addEventListener('load', function(){
+    draw2D('aspirinSvg', 'CC(=O)Oc1ccccc1C(=O)O', false);
+    var qs = new URLSearchParams(window.location.search).get('smiles');
+    loadMolecule(qs || 'CCO', qs ? 'Custom Molecule' : 'Ethanol');
+    if(activeRxn) renderRxn(activeRxn);
+  });
+})();
+</script>
+</body>
+</html>
